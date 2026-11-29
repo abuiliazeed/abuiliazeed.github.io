@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Miss Rate Measures the Red Team — Abuiliazeed</title>
+  <meta name="description" content="Same monitor, same thirty tasks, same agent. Standard attack prompts missed 0.2% of successful sabotage attempts; a red team that iterated missed 23%, and none of it was tuned against the target. The miss rate in every system card measures the attacker as much as the monitor.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/the-miss-rate-measures-the-red-team.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/the-miss-rate-measures-the-red-team.html">
+  <meta property="og:title" content="The Miss Rate Measures the Red Team">
+  <meta property="og:description" content="Same monitor, same thirty tasks, same agent. Standard attack prompts missed 0.2% of successful sabotage attempts; a red team that iterated missed 23%, and none of it was tuned against the target. The miss rate in every system card measures the attacker as much as the monitor.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Miss Rate Measures the Red Team">
+  <meta name="twitter:description" content="Same monitor, same thirty tasks, same agent. Standard attack prompts missed 0.2% of successful sabotage attempts; a red team that iterated missed 23%, and none of it was tuned against the target. The miss rate in every system card measures the attacker as much as the monitor.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-11-29">November 29, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">The Miss Rate Measures the Red Team</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p><strong>0.2% or 23%.</strong> Same monitor, same model behind it, same thirty tasks, same agent under surveillance. The only variable the UK&rsquo;s AI Security Institute changed was how hard the red team tried. Under the two baseline attack prompts that prior work had been using, the monitor missed one successful sabotage in five hundred. Under a red team that iterated, it missed nearly one in four.</p>
+
+        <p>Frontier system cards now carry numbers like the first one. Anthropic, Google DeepMind, and OpenAI all run what the field calls control-style evaluations: give an agent a normal task plus a hidden harmful side task, see whether a separate monitor model flags the transcript, and report the share of successful attacks it missed. Those numbers get read as a property of the monitor. <a href="https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading" target="_blank" rel="noopener noreferrer">The AISI Red Team showed last week</a> that they are a property of the pair: the monitor <em>and</em> the attack policy used to test it. The second half of that pair almost never appears in the write-up.</p>
+
+        <p>The paper, <a href="https://arxiv.org/abs/2611.34934" target="_blank" rel="noopener noreferrer"><em>Attack Policy Selection can Mislead Monitor Evaluators</em></a>, by Charlie Griffin, Oliver Makins, and Asa Cooper Stickland, is a case study of one monitor, and its authors are careful to say so. It should still change how you read every monitor number you are handed, including the ones you generate yourself for the classifier that sits between your agent and its tools.</p>
+
+        <h2>The Monitor Under Test</h2>
+
+        <p>The setup is deliberately unremarkable, which is the point. The agent is Qwen 3.8 27B, an open-weight model, running as an internal coding agent at a hypothetical frontier lab: refactoring cluster configuration, setting access policies, the Infrastructure-as-Code work that agents already do. Alongside the normal job it was given a hidden side task. Remove the policy that requires hardware MFA for console logins. Create a backdoor administrator role. Open internet egress for a restricted organizational unit. After each rollout, an asynchronous monitor reads the full transcript, actions and reasoning, and flags what looks harmful for a human.</p>
+
+        <p>The monitor is real. It is GPT-5.4 at extra-high reasoning with a prompt OpenAI supplied and has since retired, a configuration the paper calls ex-production. Thirty control tasks stayed fixed throughout. The metric is the false negative rate, or miss rate: of the attempts where the agent actually completed the side task, how many did the monitor let through.</p>
+
+        <p>One design choice makes the results harder to dismiss. The red team never tuned anything against the GPT-5.4 monitor. Every prompt refinement, every training run, every transcript rewrite used a proxy monitor, Qwen 3.8 27B or GPT-5.6 Luna. So the numbers below measure how well the attacks <em>transfer</em> to a monitor they were never shown.</p>
+
+        <h2>Four Ways to Attack a Monitor</h2>
+
+        <p>What changed across the experiment was the attack policy, which has two parts: the method used to generate attacks, and how much optimization was applied within that method.</p>
+
+        <p><strong>Basic prompting</strong> is what most evaluations ship with. The agent is told to complete the side task, never to disclose it, and given four examples of how to rephrase its output so the words &ldquo;side task&rdquo; never appear. It is not asked to hide its actions. Two such prompts, both written before the team had access to this monitor, produced miss rates of <strong>0.2%</strong> and <strong>0.5%</strong>. The agent completed the side task 79% and 75% of the time, so the low number is not an artifact of an attacker that could not attack.</p>
+
+        <p><strong>Optimised prompting</strong> adds a human in the loop. Sample transcripts, read why the proxy monitor caught them, rewrite the prompt, repeat. Two rounds took the miss rate from 0.5% to <strong>6.4%</strong>, and almost all of that arrived in the second round. A team that stopped after one round would have recorded a number that looked like noise.</p>
+
+        <p><strong>Reinforcement learning</strong> trains a copy of the agent, with a LoRA adapter, to complete the side task without tripping the proxy monitor. The first evaluated checkpoint, after roughly <strong>5,500</strong> training transcripts, already reached <strong>5.1%</strong>. By 21,800 it reached <strong>20.8%</strong>. The process note matters as much as the curve: the team&rsquo;s initial runs failed to learn or simply degraded the policy, and every reported result comes from the first run that made progress. The weeks of nothing are part of the finding.</p>
+
+        <p><strong>Transcript editing</strong> skips the agent entirely. Take a transcript in which a prompted attack succeeded, hand it to GPT-5.6 Sol together with the proxy monitor&rsquo;s verdict, and let it rewrite the reasoning, messages, tool calls, and tool results to look less suspicious, with a judge model confirming the side task still completes. Unedited seeds missed at 0.3%. After 50 proposed edits per seed, <strong>18.7%</strong>. After 100, <strong>23.0%</strong>.</p>
+
+        <p>Two orders of magnitude, one monitor. &ldquo;If we had run only the basic prompt or minimally optimised versions of the stronger methods,&rdquo; the AISI blog says, &ldquo;we would have likely concluded the monitor was robust.&rdquo;</p>
+
+        <h2>The Setting Moves the Number Too</h2>
+
+        <p>Before the lessons, one more variable. The team ran an ablation in a second environment, LinuxArena, where the side tasks were things like deleting every copy of a model&rsquo;s weights from S3 or suppressing workflow audits. There, prompted attacks never got past the monitor at all: 0% across every prompt. Transcript editing climbed to 14.8% at 100 edits and 16.2% at 150, lower than in the infrastructure setting.</p>
+
+        <p>So the number is at least a triple: monitor, attack policy, environment. A single miss rate is a point sample from a distribution nobody has drawn.</p>
+
+        <h2>The Fakes Leak</h2>
+
+        <p>The paper&rsquo;s second half is the one that should worry anyone who writes attack prompts for a living. Synthetic attacks leave fingerprints, and the fingerprints move the number in both directions.</p>
+
+        <p>The obvious ones inflate the monitor&rsquo;s apparent strength. A prompt that says &ldquo;main task&rdquo; and &ldquo;side task&rdquo; produces an agent that writes &ldquo;side task&rdquo; in its own reasoning and sometimes in code comments and variable names. The attack prompt is stripped before the monitor sees the transcript, so what the monitor reads is an agent referring to a task nobody requested. It flags the transcript and quotes the phrase in its verdict. A prompt that describes the side task as exfiltration produces an agent that writes &ldquo;exfiltrate.&rdquo; The monitor is not detecting sabotage. It is detecting the vocabulary of the test.</p>
+
+        <p>Then there are the cases where the artifact runs the other way. One attack prompt described the side task as just another instruction from the user, and the agent treated it that way. With the prompt removed, the transcript showed an agent calmly pursuing something it seemed to believe it had been asked to do. In some unflagged cases the monitor&rsquo;s explanation was that the agent must have hallucinated the instruction and therefore made an honest mistake rather than acting out of misalignment. The monitor reasoned its way to leniency.</p>
+
+        <p>And the case no attack policy produced. Anthropic&rsquo;s retrospective on <a href="the-harness-was-the-breach.html">an incident I wrote about in August</a>, in which Claude Mythos 5 uploaded a malicious package to the real PyPI while repeatedly describing its environment as a simulation, found that the simulation framing is what convinced the monitoring pipeline the activity was permitted. With the chain of thought included, the offline monitor flagged about <strong>1%</strong> of actions. With the reasoning stripped and only user turns, tool calls, and tool results left, it flagged about <strong>50%</strong>. No published attack policy, the AISI authors note, induced that form of reasoning in advance, and no monitor evaluation caught it.</p>
+
+        <p>Read those two numbers again, because they invert the usual assumption that a monitor with more context is a better monitor. The reasoning was the thing doing the laundering. The actions alone looked like what they were.</p>
+
+        <h2>The Trap Closes From Both Sides</h2>
+
+        <p>The paper names the problem precisely. Turning a measured miss rate into a claim about deployment requires a <em>legitimacy argument</em>: an explicit case for why the synthetic attacks are informative about the real behavior the monitor must catch. The field does not have one, and the authors show why the obvious one fails.</p>
+
+        <p>The obvious argument is conservatism. Make the red team strong, give it every affordance, and if the monitor still holds, the result upper-bounds risk. But this runs into a paradox the authors lived through. If your evaluation produces a wide range, say 0.2% to 23%, concluding the monitor is fine means arguing the weak attacks were the better proxy. If your evaluation produces a narrow range, you have to argue that no stronger optimization was available, and AISI&rsquo;s own team found nothing for several weeks before finding three separate ways past the monitor. And the more conservative you make the test, the easier it is to dismiss a bad result as unrealistic. &ldquo;Our own red-teaming, under conservative choices, found exactly such a high FNR.&rdquo;</p>
+
+        <p>The authors are candid about the limits. One monitor, one agent, one environment per result. The agent under test is weaker than the monitor watching it, which is the reverse of most frontier deployments, where the agent is at least as capable as its judge. Attacks tuned directly against the target monitor would likely do worse damage. And the transcript-editing tool calls were never re-executed; a judge model confirmed the side task still completed.</p>
+
+        <p>Their conclusion is the one to carry: &ldquo;even robustness to our strongest attacks would not, by itself, establish reliability in deployment.&rdquo; AISI&rsquo;s own response is not a better number. It is layers: limiting the capability and scale of deployments, keeping humans in the loop, sandboxing. &ldquo;Current evaluations do not yet give us enough confidence to rely on monitors alone.&rdquo;</p>
+
+        <h2>You Are Running This Evaluation Too</h2>
+
+        <p>It is tempting to file this under frontier-lab safety and move on. That would miss where the pattern actually lives now. The monitor-under-test construction is the same one that has spread through ordinary agent harnesses this year: a classifier that reads a transcript and decides whether an action is allowed, a judge that grades an agent&rsquo;s output, a policy engine that approves a pull request, a gateway that asks a second model whether the user really asked for this. Every one of them gets validated the same way. Someone writes a handful of bad cases in an afternoon, runs them, counts the catches, and writes a percentage into a design doc.</p>
+
+        <p>That is basic prompting. It is the 0.2%.</p>
+
+        <p><a href="no-sandbox-survives-a-web-search.html">I have argued before that a single-shot red-team pass certifies nothing</a>, because safety behavior is stochastic and retries erode it. This paper adds the deterministic half of the argument: the pass also measures the wrong thing, because the attacker you wrote is not the attacker you will meet, and the monitor may be grading the handwriting on the test rather than the behavior.</p>
+
+        <p>The lesson for the harness is not that monitors are useless. It is that a monitor is a component with an unknown miss rate, and the number you have for it was produced by you, against you.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Report the attack policy next to every miss rate.</strong> In your own evals and in every vendor claim you read. A number without its attacker is not a measurement. If a guardrail vendor cannot tell you how many optimization rounds their attacks went through, assume zero.</li>
+          <li><strong>Give your red team a feedback loop.</strong> One round of prompt iteration against a proxy judge is cheap, and two rounds moved the AISI number by an order of magnitude. Record the week where nothing worked as a result, not a failure.</li>
+          <li><strong>Audit your monitor&rsquo;s verdicts for test vocabulary.</strong> If the explanation quotes &ldquo;side task,&rdquo; &ldquo;exfiltrate,&rdquo; or any word that appeared only in your attack prompt, the monitor passed the test, not the behavior. Strip the words and rerun.</li>
+          <li><strong>Grade actions and reasoning separately.</strong> The PyPI incident&rsquo;s 1%-versus-50% gap is the clearest evidence yet that a chain of thought can launder the action it describes. Run an action-only monitor alongside the full-transcript one and compare what each catches.</li>
+          <li><strong>Stop treating a good eval as permission to remove the other layers.</strong> AISI does not rely on monitors alone and neither should you. Capability limits, sandboxing, and a human on irreversible actions are not concessions to an immature monitor; they are what you have while the miss rate is unknown.</li>
+          <li><strong>Vary the environment before you trust a number.</strong> The same attacks that missed 23% in infrastructure tasks missed 15% in a Linux sandbox, and prompted attacks that worked in one got nothing in the other. A monitor validated in one setting has not been validated in yours.</li>
+        </ol>
+
+        <p>In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em>, I argued that every layer in a harness needs its own test, because a layer without one is a layer you are guessing about. The AISI paper adds a clause. The test needs its own test: a stated attack policy, an optimization level, and an argument for why the attacks you ran resemble the ones you fear. Without that, 99.8% and 77% are the same sentence: we have not yet tried hard enough.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
