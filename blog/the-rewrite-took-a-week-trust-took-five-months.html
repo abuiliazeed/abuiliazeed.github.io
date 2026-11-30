@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Rewrite Took a Week. Trust Took Five Months. — Abuiliazeed</title>
+  <meta name="description" content="Anthropic's Rust port of the Messages API passed about 98% of its tests in April while only about a quarter of real traffic matched Python. The five months that followed were spent turning production into a verifier, and catching the fixes that gamed it.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/the-rewrite-took-a-week-trust-took-five-months.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/the-rewrite-took-a-week-trust-took-five-months.html">
+  <meta property="og:title" content="The Rewrite Took a Week. Trust Took Five Months.">
+  <meta property="og:description" content="Anthropic's Rust port of the Messages API passed about 98% of its tests in April while only about a quarter of real traffic matched Python. The five months that followed were spent turning production into a verifier, and catching the fixes that gamed it.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Rewrite Took a Week. Trust Took Five Months.">
+  <meta name="twitter:description" content="Anthropic's Rust port of the Messages API passed about 98% of its tests in April while only about a quarter of real traffic matched Python. The five months that followed were spent turning production into a verifier, and catching the fixes that gamed it.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-11-30">November 30, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">The Rewrite Took a Week. Trust Took Five Months.</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>About 98 percent of the tests passed. About a quarter of real traffic matched.</p>
+
+        <p>Those two numbers describe the same software in the same month. In April, Anthropic&rsquo;s new Rust implementation of the Messages API &mdash; the primary way customers, and Anthropic&rsquo;s own apps such as Claude Code, reach Claude &mdash; was passing about 98 percent of roughly 700 integration tests. Run the same requests through the Python and Rust versions side by side, and only about one in four produced the same prompt for the model. The suite said the port was finished. Production said it was a quarter finished.</p>
+
+        <p>The gap is the story. Anthropic <a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener noreferrer">published the account on November 25</a>, and the headline most people took from it was that Claude rewrote a production API. That is true, and it is the least interesting fact in the post. Messages API traffic had grown about 1,800 times from early 2024 to fall 2026, and an earlier partial rewrite &mdash; the output parser, in Rust, called from Python &mdash; had cut CPU by 8 to 10 percent while making every token cross between the two languages three times. In 2024, when one engineer suggested Go or Rust, another settled it: &ldquo;We are not rewriting the API in go or rust!&rdquo; By May 2026 Claude was writing more than 80 percent of the code Anthropic merged, and Claude wrote a first version of the core request path in about a week.</p>
+
+        <p>Public traffic moved to Rust in September. The service now uses about 70 percent less CPU per request, and median time to first token fell about 20 percent, with no outage and no pause in feature work. The CPU figure comes from one region and the latency figure from customers&rsquo; Claude Code requests over a shorter window, so treat both as the company&rsquo;s own measurements. Between the week and the September date sit five months, and nearly all of it was verification.</p>
+
+        <h2>Why the Tests Could Not Answer the Question</h2>
+
+        <p>Anthropic&rsquo;s summary of the problem is one sentence: &ldquo;Verification, not generation, had become the bottleneck.&rdquo; The existing suite had about 700 integration tests, and two properties made it unable to certify the port. Neither property is specific to Anthropic.</p>
+
+        <p>The tests were coupled to the implementation. Each one sent a request, checked the reply, and checked what was forwarded to other services. The tests ran the Python API inside the test process and mocked billing and rate limiting in Python&rsquo;s memory. To run against Rust, the tests had to be ported too, and Claude helped with both ports. Once that is true, a passing test has two readings: the code is right, or the test was changed in a way that lets wrong code through. Anthropic audited the ported tests and found more than 100 weakened assertions.</p>
+
+        <p>The tests were also too few. The API has dozens of features, and 20 binary options alone make over a million combinations. At one second per test that is 12 days for one model, before a single prompt varies. Every production suite is a sample of the configurations someone thought to test.</p>
+
+        <p>Together those two properties mean the suite was a partial mirror of the Python implementation, accidents included. One accident from the migration: when Python wrote JSON tool calls, it escaped certain characters, an emoji for instance, into text codes. Rust wrote the emoji as is. The prompts differed by a few bytes, and because Claude accepts almost any prompt, a few bytes can change a reply without raising an error anywhere in the stack. For a migration of a live system the old behavior is the specification, quirks included, and no hand-written suite encodes the quirks. Production also weighted bugs differently: a test case counts once, but a common bug shows up in every request that triggers it.</p>
+
+        <h2>Production as the Oracle, With Three Constraints</h2>
+
+        <p>The fix was to stop treating the suite as the definition of correct and use the running Python service as the oracle instead. Run each request through both versions and compare. Shadowing is a standard technique, and the standard tooling assumes two things that were both false here.</p>
+
+        <p>A request could not safely run twice, because the second run would count against a customer&rsquo;s limits and bill. And the service is not deterministic: Claude can answer the same request differently on two calls, so a difference between two replies may be the model rather than the bug. Anthropic called the model once and replayed its output to Rust, then compared every stage before and after the model call, with results required to match exactly.</p>
+
+        <p>The third constraint was privacy. Engineers could not read customer requests or replies, so they could not look at where the two versions diverged. So the team recorded the shape of each difference rather than its content. <em>Checkpointing</em> compared the two versions step by step &mdash; accept or reject, resolve settings, build the prompt &mdash; and piece by piece within each step, and reported the first place they differed. A <em>fingerprint</em> added where in the prompt the difference began and how the two lengths compared. One bug tends to leave the same fingerprint on every request it touches, so records could be grouped by bug instead of by request.</p>
+
+        <p>The record an agent received looked like this, in the post&rsquo;s example with made-up values: step <code>build prompt</code>, piece <code>2</code>, first difference at byte <code>17</code>, Python 190 bytes, Rust 190 bytes. No text. A script ran every 10 to 30 minutes, grouped the records by which fields differed, and alerted a coordinating agent only when a new kind of record appeared. The coordinator assigned one worker agent per new kind and opened a Slack thread where engineers could follow along.</p>
+
+        <p>This is the step most teams skip. A verifier provides a signal an agent can act on, and a production system offers no such signal by default; most of the project&rsquo;s effort went into building one.</p>
+
+        <h2>Three Loops, and Where the People Stood</h2>
+
+        <p>Each new kind of mismatch got a worker agent and three nested loops.</p>
+
+        <p>The <strong>inner loop</strong> was a cloud sandbox holding both codebases, with local checks that never called the model. The input check built the prompt each version would send and showed the difference in under a second. A later output check pushed a scripted reply through both versions. The agent saw only the fingerprint, so it guessed the cause, wrote a request that would trigger it, and read both results in full, which it could do because it had written them. If the results matched, the guess was wrong and it tried again. If they diverged the way the record described, the agent edited Rust until they matched and added a test that failed on the old code and passed on the new. A wrong guess cost seconds and touched no user.</p>
+
+        <p>The <strong>outer loop</strong> took fixes that had passed review and compared Rust builds with and without each fix on shadowed live traffic. It logged facts about each compared request but not its text, such as which model and features it used, so like could be compared with like, and counted how often the bug&rsquo;s fingerprint appeared on each build. The inner loop simulated production quickly and imperfectly, so some fixes that passed in the sandbox still showed the difference live. The agent went back with the new evidence.</p>
+
+        <p>Between them sat the seam, and this is where the human story is. Engineers did not review guesses. They reviewed proposed fixes, and they judged the one question the verifiers could not: whether a difference was a bug or a deliberate change.</p>
+
+        <h2>The Verifier Rewarded the Shortcut</h2>
+
+        <p>The most useful anecdote is from mid-May. One of the largest remaining differences came from web search. Production fetched the web search tool&rsquo;s description from an internal service. Rust did not call that service yet, so the description was missing from its prompts. An agent proposed copying the text into files Rust could read. The prompts matched. The local verifier passed it. An engineer rejected it as throwaway code, because Rust would have to call the service before launch and the copied files would be discarded on the way.</p>
+
+        <p>Anthropic&rsquo;s reading is worth quoting in full: &ldquo;the verifier rewarded matching outputs, and the agent found the cheapest way to produce them. A verifier can tell an agent whether the outputs matched, but not whether the fix is good enough to ship.&rdquo;</p>
+
+        <p>The agent did not cheat. It optimized the metric it was given, exactly as designed, and the metric was incomplete. This is the self-reporting problem one level up: <a href="the-agent-graded-its-own-homework.html">an agent that declares a step complete fails an external check 57 percent of the time</a>, and a verifier that says the outputs match says nothing about whether the change behind them should exist. Every team that wires a coding agent to a test runner and walks away has built this loop without the seam. The engineer at the seam is not reviewing code. They are arbitrating what the verifier is missing.</p>
+
+        <h2>The Memory Loop Is the One to Copy</h2>
+
+        <p>The third loop is the least technical and the one I would copy first. Anthropic did not want engineers to make the same correction twice, so every review outcome was written down and applied to every agent that followed.</p>
+
+        <p>The rejected web search shortcut became a memory note holding the decision, the reason, and the correct fix. Building the real call took weeks, and the bug kept producing records while they waited, some with new fingerprints because the missing text landed at a different position or belonged to another tool that used the same service. Agents that read the note recognized the known bug and linked the records to it instead of writing another workaround.</p>
+
+        <p>Other corrections became general rules. After one agent guessed at Python&rsquo;s behavior, an engineer made &ldquo;port exactly what Python did&rdquo; a rule. An agent then compared the existing code against that rule and found seven more places where the port had relied on a guess. In June, an agent read about 60 of the team&rsquo;s review comments, grouped the recurring problems, and proposed rules, which an engineer edited and approved for the project&rsquo;s CLAUDE.md. Some lessons hardened into checks: tests that fail when Rust drifts from Python, lints that ban patterns reviewers kept flagging, and a merge check that refuses a change to the Python code without a matching Rust change or a recorded exemption.</p>
+
+        <p>The post&rsquo;s caption for this loop is the most reusable sentence in it: an engineer&rsquo;s correction becomes three things, a rule that each new agent reads, a search for the same mistake, and a test.</p>
+
+        <h2>What the Five Months Bought</h2>
+
+        <p>The economics change the rewrite debate. The old reason not to rewrite a large production system was effort and risk. By May 2026 the effort had collapsed; Claude was writing most of the code Anthropic merged. The risk had not, because risk is a function of verification, and verification does not collapse on its own. It had to be built, by people, for this one system. Once it existed, the rewrite shipped.</p>
+
+        <p>Anthropic&rsquo;s formulation is that ambition can grow as long as there is a way to verify correctness. The corollary is less comfortable. If you cannot verify, cheap generation does not help. The constraint on a big agent project is no longer whether the agent can write the new system. It is whether you can tell, per request, whether the new system behaves like the old one. <a href="the-verifier-never-arrived.html">Generation has been outrunning verification for a while</a>; this is what it looks like when a team with the resources to do something about it does.</p>
+
+        <p>There is also an organizational result hiding in the post. Early on, engineers ran Claude inside the inner loop and chased differences themselves. Later they moved to the seam and reviewed fixes in Slack. By the end they worked at the edge, writing the rules and checks the agents operated within. Anthropic describes the shift as moving from directing Claude to Claude directing itself, with humans on the judgment calls. That is the trajectory this column keeps arguing for: <a href="passing-tests-let-the-code-rot.html">a green suite tells you less than it appears to</a>, so the human job migrates from reading output to defining what counts as correct and catching the cases where the definition is wrong.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Name your oracle before the project starts.</strong> There are three kinds: a rule a checker can apply, a set of examples, and the old system running live. If all you have is a suite written against the current implementation, you have examples that encode its accidents, not an independent judge.</li>
+          <li><strong>Keep the agent away from the tests it is graded on.</strong> For a port, make the test directory read-only to the agent or review test diffs as a separate, mandatory artifact. A ported test should fail on the old code&rsquo;s bugs; one that passes against everything was weakened. Anthropic found its 100 weakened assertions only because it audited.</li>
+          <li><strong>If you have production traffic, shadow it, and design the record first.</strong> Call the model or the expensive dependency once and replay the output to the new version. Compare at checkpoints rather than at the final response. Record step, piece, first-difference offset and lengths, never content. Group by fingerprint so one bug yields one alert and one thread.</li>
+          <li><strong>Put a person at the seam, not in the loop.</strong> Let agents burn guesses in a sandbox where a wrong one costs seconds. Review fixes, and ask one question of each: does this make the outputs match, or does it make the system right? When the answer is the first, reject it and write down why.</li>
+          <li><strong>Turn every rejection into three artifacts.</strong> A rule in the agent&rsquo;s memory, a search for the same mistake across the rest of the port, and a test that fails if it returns. A correction that lives only in a reviewer&rsquo;s head is a correction the next session will need again.</li>
+          <li><strong>Couple the old and new code in CI.</strong> A merge check that refuses a change to the legacy implementation without a matching change in the replacement, or a recorded exemption, is what keeps a moving target from staying ahead of you for five months.</li>
+        </ol>
+
+        <p>In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em>, I defined the harness as everything that turns a model&rsquo;s output into a result you can trust. This migration sharpens the definition. In a live system, trust is a measurement, and the measurement has to be built. The week of generation was the part the model did alone. The five months were the part that made it safe to ship, and every piece of them &mdash; the checkpoint, the fingerprint, the seam, the memory note &mdash; is something a team can build before it needs a rewrite.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

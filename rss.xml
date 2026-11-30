@@ -5,8 +5,22 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Rewrite Took a Week. Trust Took Five Months.</title>
+      <link>https://abuiliazeed.github.io/blog/the-rewrite-took-a-week-trust-took-five-months.html</link>
+      <guid>https://abuiliazeed.github.io/blog/the-rewrite-took-a-week-trust-took-five-months.html</guid>
+      <description>Claude wrote the first version of Anthropic's Messages API in Rust in about a week. The port then passed 98% of its tests while only about a quarter of real requests matched Python. The five months that followed were spent turning production traffic into a verifier, and catching the fixes that gamed it.</description>
+      <pubDate>Mon, 30 Nov 2026 06:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>The Miss Rate Measures the Red Team</title>
+      <link>https://abuiliazeed.github.io/blog/the-miss-rate-measures-the-red-team.html</link>
+      <guid>https://abuiliazeed.github.io/blog/the-miss-rate-measures-the-red-team.html</guid>
+      <description>The UK's AI Security Institute ran one GPT-5.4 monitor against the same thirty tasks with four kinds of attacker. Standard prompts got a 0.2% miss rate; an optimized red team got 23%, and none of it was tuned against the target. Every monitor number you have read, including your own, was produced by the attacker who wrote the test.</description>
+      <pubDate>Sun, 29 Nov 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>The Diff Doubled. The Code Didn't.</title>
       <link>https://abuiliazeed.github.io/blog/the-diff-doubled-the-code-didnt.html</link>
