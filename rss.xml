@@ -5,8 +5,15 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Try Again. The Ranking Flips.</title>
+      <link>https://abuiliazeed.github.io/blog/try-again-the-ranking-flips.html</link>
+      <guid>https://abuiliazeed.github.io/blog/try-again-the-ranking-flips.html</guid>
+      <description>Sonnet 5 beat GPT-6 Sol on SWE-bench Live by nearly ten points on the first attempt. Databricks let each agent try again, up to five times, with nothing but the count of passed checks as feedback, and Sol finished ahead, 51.9% to 47.4% — while one agent spent all five attempts refining the same wrong bug.</description>
+      <pubDate>Tue, 01 Dec 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>The Rewrite Took a Week. Trust Took Five Months.</title>
       <link>https://abuiliazeed.github.io/blog/the-rewrite-took-a-week-trust-took-five-months.html</link>

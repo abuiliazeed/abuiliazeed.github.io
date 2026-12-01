@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try Again. The Ranking Flips. — Abuiliazeed</title>
+  <meta name="description" content="Sonnet 5 beat GPT-6 Sol on SWE-bench Live by nearly ten points on the first attempt. Databricks let each agent try again, up to five times, and Sol finished ahead, 51.9% to 47.4%. The one-shot number measures a first draft nobody ships.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/try-again-the-ranking-flips.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/try-again-the-ranking-flips.html">
+  <meta property="og:title" content="Try Again. The Ranking Flips.">
+  <meta property="og:description" content="Sonnet 5 beat GPT-6 Sol on SWE-bench Live by nearly ten points on the first attempt. Databricks let each agent try again, up to five times, and Sol finished ahead, 51.9% to 47.4%. The one-shot number measures a first draft nobody ships.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Try Again. The Ranking Flips.">
+  <meta name="twitter:description" content="Sonnet 5 beat GPT-6 Sol on SWE-bench Live by nearly ten points on the first attempt. Databricks let each agent try again, up to five times, and Sol finished ahead, 51.9% to 47.4%. The one-shot number measures a first draft nobody ships.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-01">December 1, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">Try Again. The Ranking Flips.</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>Sonnet 5 beat GPT-6 Sol on SWE-bench Live by nearly <strong>ten points</strong>. Then Databricks added two words to the benchmark, let each agent run up to five times, and Sol finished ahead, <strong>51.9 percent to 47.4</strong>.</p>
+
+        <p>The two words were &ldquo;try again.&rdquo; Databricks <a href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" target="_blank" rel="noopener noreferrer">published the protocol on November 30</a>, and it is the cheapest benchmark change I have seen reorder a leaderboard. Run the benchmark as usual. If the agent&rsquo;s solution fails the tests, do not tell it which tests or why. Tell it the number of checks that passed and the words &ldquo;Not quite right, try again,&rdquo; and let it continue in the same workspace with its own previous attempt in front of it. Stop when it passes or when it has used five attempts. Report the share of tasks solved within the first N attempts.</p>
+
+        <p>That is the whole method. There is no simulated user, no tailored feedback, no second model grading the first. And it was enough to lift pass rates by <strong>50 percent or more</strong>, to flip one ranking outright, and to flatten a nine-point lead on a second benchmark to almost nothing. The post is framed as an evaluation tweak. It is better read as evidence that the number everyone quotes measures a run that never happens: a single attempt with no follow-up.</p>
+
+        <h2>The Protocol Mirrors How People Actually Complain</h2>
+
+        <p>Databricks&rsquo; argument for withholding the failing tests is the part most teams will skip and should not. A user who sees a broken feature rarely knows which assertion failed. They know something is wrong, and they say so. The simulated-user approach to modeling this &mdash; a second AI playing the human, writing task-specific feedback &mdash; is more realistic, and it drags in a second system that has to be built, validated, and kept from leaking the answer. The &ldquo;try again&rdquo; protocol gives up the realism and keeps the signal: a count, and a nudge.</p>
+
+        <p>The two benchmarks they ran it on are deliberately different. SWE-bench Live is public: agents solve real GitHub issues and are graded on the tests from the real fix. Databricks curated <strong>97 tasks</strong> whose reference patches passed in three independent runs, which removed the flaky ones. Databricks Bench V2 is internal: <strong>100 tasks</strong> taken from their own coding-agent usage, each graded against a rubric rather than hidden tests. The agents were Codex running OpenAI models and Claude Code running Anthropic models. One footnote matters for anyone comparing to public boards: they found contamination in the newest frontier models on SWE-bench Live, so they fell back to the last uncontaminated versions. The names below are those versions.</p>
+
+        <h2>Three Results, and Only One Is Comfortable</h2>
+
+        <p>The first result is the flip. On SWE-bench Live, Sonnet 5 leads GPT-6 Sol by nearly ten points on the first attempt. Sol gains more from each retry, and by the fifth attempt it is ahead at <strong>51.9 percent against 47.4</strong>. That is a swing of about fourteen points from where the one-shot board had them. On a chart you have probably seen, Sol is the second-place model. Inside a loop with a retry, it is the first-place model.</p>
+
+        <p>The second result is the gain. The GPT-6 configurations solved roughly <strong>55 to 67 percent more tasks</strong> by the fifth attempt than on the first. On the internal benchmark, the gains were smaller in proportion, <strong>7 to 17 points</strong> across six models, because the starting point was higher.</p>
+
+        <p>The third result is the one that should worry anyone who sells a model. On Databricks Bench V2, GPT-6 Astra starts with a <strong>nine to eleven point</strong> lead over Sonnet 5.5 and Sol. By the fifth attempt, all three land between <strong>95 and 97 percent</strong>, and the lead is gone. The models converged. The loop did the work that the model was being credited for.</p>
+
+        <p>Databricks&rsquo; own reading is that the model best on the first attempt is not necessarily the best through iteration, and that this matters for routing, where you are optimizing quality and cost across a whole workflow rather than one call. That is correct, and it is the smaller implication. The larger one is that <a href="swe-bench-stopped-measuring-models.html">the benchmark has been drifting away from the model for a while</a>; this is what it looks like when the drift is made explicit with one prompt.</p>
+
+        <h2>The Agent That Spent Five Attempts on the Wrong Bug</h2>
+
+        <p>The most useful paragraph in the post is the one about failure. On a format-detection task in SWE-bench Live, the agent used all five attempts improving how its code recognized CSV files. The failing check was about how the code handled invalid input. Every attempt refined the same wrong hypothesis, and every attempt failed the same check.</p>
+
+        <p>This is not a capability gap. Nothing in the task required anything exotic. It is a diagnosis gap. The agent looked at its own solution, with its own reasoning from the previous attempt still in context, and reached the same conclusion about what mattered. The retry gave it another run. It did not give it another view.</p>
+
+        <p>Databricks describes this as going deeper into refining the wrong hypothesis, which is accurate. I would put it more sharply: a retry inside the same context is a correlated retry. It re-rolls the dice with most of the same dice. When the first failure was a slip &mdash; an overlooked edge case, an overly broad assumption &mdash; the second pass catches it, which is why the aggregate gains are large. When the first failure was a misreading of the task, the second pass inherits the misreading, which is why some tasks never recover. <a href="stubborn-not-smarter.html">Reinforcement-trained agents have already been shown to recover from their own errors far better than their base models</a>; this is the boundary of that recovery.</p>
+
+        <h2>The Math of the Second Pass</h2>
+
+        <p>The same day, GitHub <a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener noreferrer">rebuilt Copilot code review</a> around the same observation, from the reviewer&rsquo;s side, and the arithmetic is worth stealing. Suppose one review agent has a 60 percent chance of flagging a given bug. Run it twice, independently and in parallel, and the chance at least one run catches it is <strong>84 percent</strong>. Three times, <strong>94 percent</strong>. The formula is one minus the probability that every run misses. Cost scales linearly; recall does not.</p>
+
+        <p>Two caveats from GitHub&rsquo;s own data turn the formula into a design rule. First, repeating the same reviewer hits diminishing returns after the third run, because a model&rsquo;s blind spots are shaped by its training and do not go away on the fourth look. Second, mixing models beats repeating one: at <strong>$3 per pull request</strong>, combining GPT-6.1 Sol and Claude Opus 5.5 caught <strong>66.2 percent</strong> of critical bugs on their ReviewBench, against <strong>61.3 percent</strong> for the best single-model option at the same price. The new tiers follow directly. Lite runs four copies of one smaller model and votes on agreement. Max runs eight reviewers across three model families and has an agent reconcile them, which takes about twelve minutes at the median and leaves roughly two findings per review instead of one.</p>
+
+        <p>Put the two posts side by side and there are three kinds of second pass, with three different independence profiles. The <strong>re-roll</strong> is GitHub&rsquo;s parallel reviewers: independent by construction, additive by formula, expensive because every run is paid. The <strong>re-read</strong> is Databricks&rsquo; retry: one agent, same workspace, same context, plus a count. Cheap, and correlated with itself. The <strong>re-route</strong> is a second attempt by a different model or in a fresh context: more independent than the re-read, cheaper than a full re-roll, and the one almost nobody has wired into their harness. The agent that burned five attempts on CSV parsing needed a re-route on attempt three. It got five re-reads instead.</p>
+
+        <h2>What the Flip Does to Model Selection</h2>
+
+        <p>If you pick models from a one-shot board, you are selecting for first-draft quality. That is a real property, and it is the one that matters least once a human is in the loop, because the human&rsquo;s job is precisely to reject the first draft. What you want to select for is response to rejection, and the Databricks protocol measures it for the price of one extra prompt.</p>
+
+        <p>The cost side changes shape too. Per-attempt price stops being the relevant number the moment retries are allowed; the number that matters is cost per solved task across the loop. A made-up example with round numbers: a model that solves 40 percent on the first attempt and 75 percent by the fifth, at a dollar an attempt, costs about <strong>$3.60 per solved task</strong> once you account for solved tasks stopping early. A model that solves 50 percent first and 55 percent by the fifth, at a dollar fifty an attempt, costs about <strong>$7.90</strong>. The second model wins the one-shot comparison by ten points and loses the loop by more than half. <a href="price-stopped-predicting-the-bill.html">Token price has been a poor predictor of the bill for a while</a>; this is the mechanism, measured in attempts instead of tokens.</p>
+
+        <p>There is a second-order effect for anyone building a router. Databricks runs this protocol for its Smart Routing product, and the reason is now obvious: the best model for attempt one and the best model for attempt three may not be the same. A router that picks per task is choosing for a workflow it never observes. A router that picks per attempt &mdash; cheap and fast for the first draft, a different family for the first retry, a human for the third &mdash; is choosing for the workflow that actually runs. <a href="the-router-ate-the-model.html">The router has been eating the model decision for a while</a>; this gives it a finer grain to work at.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Rerun your last model comparison with five attempts and one line of feedback.</strong> You do not need a new harness. Take the eval you already have, add &ldquo;Not quite right, try again,&rdquo; plus the count of passed checks, and report solve rate at attempts one, three, and five. If the ranking does not move, your tasks are first-draft tasks. If it moves, you have learned which model you should have bought.</li>
+          <li><strong>Price per solved task, not per attempt.</strong> Multiply attempts by price, divide by cumulative solve rate, and let solved tasks stop accruing cost. A model that looks expensive per token and cheap per solve is the one your loop wants.</li>
+          <li><strong>Log the tasks that fail the same check every time.</strong> Those are diagnosis failures, not capability failures, and no number of re-reads will fix them. Route them to a person, or to the next rule.</li>
+          <li><strong>Decorrelate the third attempt.</strong> If attempts one and two fail the same checks, the third should change something other than the model&rsquo;s mood: a fresh context holding only the task and the diff, a different model family, or the name of one failing test. Three re-reads buy less than two re-reads and one re-route.</li>
+          <li><strong>Match your feedback signal to your users.</strong> If your internal evals hand the agent full failing-test output and your users say &ldquo;that&rsquo;s not right, fix it,&rdquo; you are optimizing a loop nobody runs. Grade on the signal you actually get.</li>
+          <li><strong>On the review side, buy two different reviewers before you buy a stronger one.</strong> GitHub&rsquo;s numbers say a second model family at the same budget beats a bigger version of the first. Vote on agreement for speed; use an aggregator when the diff is expensive.</li>
+        </ol>
+
+        <p>In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em>, I defined a harness as everything between the model&rsquo;s output and a result you can trust. A retry is the smallest harness that exists: one line of feedback and a second run. Databricks showed that this one-line harness is enough to reorder the frontier. The lesson is not that retries are free. It is that the model you benchmarked lives inside your loop, and if your loop has a retry in it, the one-shot number was measuring a model your users never meet.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
