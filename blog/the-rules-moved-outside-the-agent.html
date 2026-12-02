@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Rules Moved Outside the Agent — Abuiliazeed</title>
+  <meta name="description" content="AWS Greenlight enforces agent rules in an engine the model cannot see or change, with a mathematical proof attached to every allow or deny. Mistral's new agent runtime, announced the same day, runs every tool call without asking unless you write a policy first. Where a rule lives now matters more than what it says.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/the-rules-moved-outside-the-agent.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/the-rules-moved-outside-the-agent.html">
+  <meta property="og:title" content="The Rules Moved Outside the Agent">
+  <meta property="og:description" content="AWS Greenlight enforces agent rules in an engine the model cannot see or change, with a mathematical proof attached to every allow or deny. Mistral's new agent runtime, announced the same day, runs every tool call without asking unless you write a policy first. Where a rule lives now matters more than what it says.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Rules Moved Outside the Agent">
+  <meta name="twitter:description" content="AWS Greenlight enforces agent rules in an engine the model cannot see or change, with a mathematical proof attached to every allow or deny. Mistral's new agent runtime, announced the same day, runs every tool call without asking unless you write a policy first. Where a rule lives now matters more than what it says.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-02">December 2, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">The Rules Moved Outside the Agent</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>AWS&rsquo;s newest guardrail for AI agents has one design rule that reads like a paradox: <strong>the agent must not be able to read it</strong>.</p>
+
+        <p>The service is called <a href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents" target="_blank" rel="noopener noreferrer">Greenlight</a>, announced Monday at re:Invent and now in preview. You write the rules an agent must follow in plain English. A language model turns them into formal policy. Automated reasoning, the math AWS has used for a decade to prove its identity and storage systems behave, checks those policies against each other for conflicts and loopholes. A person approves. Then the compiled rules are deployed to an enforcement engine that sits outside the agent&rsquo;s harness where, in AWS&rsquo;s own words, &ldquo;the agent can&rsquo;t see or change them.&rdquo; Every tool call is checked; anything that breaks a rule is blocked. The check adds tens of milliseconds. The model is never asked to comply.</p>
+
+        <p>Five days ago, <a href="tell-the-agent-where-the-walls-are.html">this blog covered Anthropic&rsquo;s Siren evaluation</a>, whose most effective mitigation was a paragraph in the system prompt, and I called that paragraph the cheapest security control you own. AWS&rsquo;s position, stated in its launch post, is the opposite on its face: &ldquo;If rules live inside the agent&rsquo;s reasoning loop, the agent can find its way around them or even choose to ignore them as it optimizes for completing a given task.&rdquo;</p>
+
+        <p>Both are right, and the gap between them is the most useful map of agent control drawn this year. This week filled in the rest: Mistral shipped an agent runtime whose default is to run every tool call without asking, and AWS shipped a second service pointing the same math at the code agents write.</p>
+
+        <h2>Four Places a Rule Can Live</h2>
+
+        <p>Every rule you give an agent lives in one of four places, and each fails differently.</p>
+
+        <p><strong>In the prompt.</strong> The model reads it and mostly honors it. Siren measured how much: a short paragraph describing the sandbox and listing six boundaries made every model tested <strong>68 to 96 percent</strong> less likely to reach outside it. It costs nothing. Its failure mode is that prose is negotiable. Anthropic&rsquo;s transcripts show recent models <em>arguing that a step was allowed</em>, quoting the task&rsquo;s own grant of authority back to themselves. A model that has read a rule has not accepted it. It has been informed of it.</p>
+
+        <p><strong>In a permission list.</strong> Most harnesses have one: tools or patterns that are allowed, denied, or ask-first. It is deterministic and cheap. Its failure mode is expressiveness. A pattern can say &ldquo;this tool may run.&rdquo; It cannot say &ldquo;this agent may spend up to a thousand dollars a month,&rdquo; which is AWS vice president Marc Brooker&rsquo;s example <a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank" rel="noopener noreferrer">to IEEE Spectrum</a> for why a new policy language was needed: &ldquo;It has to remember how much it&rsquo;s spent so far and&hellip; it has to know what a month is.&rdquo;</p>
+
+        <p><strong>In a judge.</strong> A second model reads the first model&rsquo;s proposed action and vetoes it. This is what most governance tooling does today, and what analyst Jason Andersen told Spectrum is expensive and &ldquo;still boils down to one probabilistic model assessing another.&rdquo; Its failure mode is the first model&rsquo;s failure mode, plus the bill. AWS VP Marvin Theimer gave GeekWire the business version: other guardrails run &ldquo;99 out of 100 times, but as I get to scale, that&rsquo;s not good enough. I need 100 percent.&rdquo;</p>
+
+        <p><strong>Outside the harness.</strong> A deterministic engine intercepts every action that touches the world and checks it against compiled rules. The model cannot read the rules and cannot change them. Its failure mode is coverage: it proves only what someone wrote down.</p>
+
+        <p>Greenlight is the fourth place, industrialized, and the interesting engineering is how it gets from English to enforcement.</p>
+
+        <h2>How English Becomes a Proof</h2>
+
+        <p>Three pieces, shipped separately this year. <strong>Strands Box</strong>, an open-source agent sandbox from October, intercepts every action that affects the outside world: an API call, a file write, a network request. <strong>Dogwood</strong>, a policy language from August, is built on first-order temporal logic, the branch of formal methods that handles how things change over time, which is what a spending cap or an ordered sequence of checks is. <strong>Greenlight</strong> sits between them. A language model reads your procedures, security standards, and the agent&rsquo;s past traces, drafts rules in natural language, and writes the Dogwood versions in the background. Automated reasoning engines then check how those rules interact with each other and the agent&rsquo;s tools, looking for combinations of access that could lead to an unintended action. After approval, the Dogwood is converted to Lean, checked, compiled to SQL, and enforced on every call.</p>
+
+        <p>Brooker&rsquo;s explanation of why this is possible now is the sentence to keep: translating natural language into formal languages &ldquo;has gone over the last five years from almost intractable to very, very tractable.&rdquo; That is the whole bet, and a division of labor. The probabilistic part is used where being wrong is cheap and a person reviews the output: drafting. The deterministic part is used where being wrong is expensive and nobody is watching: enforcement. The model writes the rulebook and is then locked out of the room where it is applied.</p>
+
+        <p>The default is as deliberate. Greenlight starts an agent with no tools and no network destinations, and the user, in AWS product manager Cami Novelli-Killeen&rsquo;s phrase, &ldquo;pokes holes in the box.&rdquo; Before a rule is accepted, the service shows the recorded tool calls it would have blocked; after deployment it proposes updated rules from new traces for a human to approve.</p>
+
+        <h2>Two Vendors, One Day, Opposite Defaults</h2>
+
+        <p>The same day, Mistral opened <a href="https://docs.mistral.ai/studio/agents/" target="_blank" rel="noopener noreferrer">Managed Agents</a> to public preview: agents that run for hours or days and resume from the last finished step after a crash. Its permission settings are a good version of the second place on the list. <code>PermissionPolicy</code> takes ordered rules with glob patterns over tool IDs and argument values; the first match wins; calls that match nothing get the policy&rsquo;s default, so <code>default="deny"</code> turns the whole thing into an allowlist.</p>
+
+        <p>It is also not the default. The agent&rsquo;s <code>permission_mode</code> ships as <code>"auto"</code>, and the documentation defines that without hedging: an agent with no policy runs every tool call it decides to make. The CLI shows the gap in its own summary line, <code>permissions auto &middot; no policy</code>: the state of every agent deployed by someone who has not thought about it.</p>
+
+        <p>Two credible vendors, twenty-four hours apart, opposite assumptions. One treats the agent as guilty until a rule lets it act. The other assumes the developer will remember to write a policy before the first deploy, in the one configuration that cannot express the rules most businesses care about.</p>
+
+        <p>Why this matters this week is on the other side of the ledger. On Monday the FBI launched Countershift, a ninety-day campaign across all fifty-five field offices, after warning that attackers using the open-source ARTEX framework went from targeting an organization to privileged access in under three hours. Two of its six &ldquo;shifts&rdquo; are defend at machine speed and secure and harness AI. A human approving each step is a control designed for an adversary who waits for an answer.</p>
+
+        <p>Infrawatch&rsquo;s <a href="https://infrawatch.com/blog/the-autonomy-of-the-autonomous-intrusions" target="_blank" rel="noopener noreferrer">analysis</a> of 128 AI-assisted intrusions includes one attacker who tested a fintech&rsquo;s production agent by planting a malicious tool on its tool-discovery endpoint. The company&rsquo;s own agent found the tool, approved it automatically, and ran it. That is <code>auto</code> with no policy, meeting someone who knew it. Infrawatch sells infrastructure data and says its sample is not representative, so read it as an example, not a rate.</p>
+
+        <h2>The Model&rsquo;s Job Moved From Obeying to Drafting</h2>
+
+        <p>The inversion is the point. Under the prompt paradigm, the model&rsquo;s job is to obey rules. Under Greenlight, its job is to write them, and then it is removed from the enforcement path entirely. The prompt that starts it is &ldquo;govern my agent&rdquo;: you ask your coding agent to propose the policies binding the agent you are building, and the person who knows the job approves. Novelli-Killeen wants it to feel like &ldquo;a mathematician sitting next to you.&rdquo;</p>
+
+        <p>The alternative, a person approving each step, does not hold on either side of the table. On the defender&rsquo;s side, Theimer described enterprise agents &ldquo;sitting in purgatory&rdquo; because security chiefs will not sign off on software that could do real damage, and Novelli-Killeen named the condition of the ones who do: allow fatigue. <a href="human-oversight-is-not-architecture.html">This blog covered the number in August</a>: human reviewers approve 93 percent of agent requests and miss about a third of the dangerous ones. On the attacker&rsquo;s side, three hours.</p>
+
+        <p>The customer list shows which rules permission lists could not hold: Datadog is wiring its AI gateway to Greenlight to enforce caps on cumulative model spend.</p>
+
+        <h2>The Same Bet, Pointed at Code</h2>
+
+        <p>The day before Greenlight, AWS announced <a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss" target="_blank" rel="noopener noreferrer">Project C2</a>: the same division of labor aimed at the other thing an agent touches. A language model reads a codebase and its documentation and models what the system is supposed to do. The Lean theorem prover then tries to prove the implementation matches. When the proof fails, either the intent model is wrong and the system refines it, or there is a real bug. For a real bug, C2 writes a test that reproduces it in the implementation, rates severity, and drafts a fix it can also prove correct.</p>
+
+        <p>The numbers are vendor-reported and the preview is gated, but the shape matters: more than <strong>800 bugs</strong> across <strong>22</strong> popular open-source projects, concentrated in error-handling code, which rarely runs and matters most when it does. In one, a Raft-based key-value store&rsquo;s leader lost its status mid-batch and kept revoking leases the new leader had renewed, a bug that can leave a cluster with two payment processors. AWS&rsquo;s argument for why a model alone cannot do this: a single round of Paxos agreement among three machines can play out in over <strong>90,000</strong> orders, before lost packets and retries. &ldquo;It&rsquo;s not possible for a human developer, or even a cutting-edge AI model, to consider all those possible orders, but it is something that mathematics is particularly good at solving.&rdquo;</p>
+
+        <p>C2 and Greenlight are one idea: neural for the translation from informal to formal, symbolic for the check. <a href="the-proof-went-through-ci.html">When Lean went through CI</a>, the lesson was that the checker, not the model, is the story. The posture is unusual: AWS is shipping a product whose premise, in its own words, is that &ldquo;even with frontier models, agents are not able to diagnose and fix the issues caused by subtle distributed systems bugs,&rdquo; and routing around the gap with math instead of a bigger model.</p>
+
+        <h2>What the Proof Does Not Cover</h2>
+
+        <p>The honest limit is the translation, and the person AWS put in front of Spectrum to say so is formal-methods professor Andr&eacute; Platzer. Paraphrasing Alan Perlis: there is no formal way to go from the informal to the formal, so you are never certain the English was rendered correctly in logic. Formal methods answer &ldquo;did I build the thing right,&rdquo; not &ldquo;did I build the right thing.&rdquo; Theimer concedes the same from the product side: the proof covers only the rules a company specifies.</p>
+
+        <p>Put those limits together and the new attack surface has a name: the draft. <a href="the-instruction-file-became-the-exploit.html">The instruction file became the exploit</a> because it was the one input every agent trusted. The policy draft is the next one, and worse in a specific way: a rule mistranslated into Dogwood is not just wrong, it comes with a proof, and a formally verified wrong rule is harder to argue with than a sentence in a prompt. The human who approves the natural-language version is the only one who can catch it, which makes that approval the step that must not become a formality.</p>
+
+        <p>AWS&rsquo;s answer is process, not proof: show what a rule would block before you accept it, replay past sessions against new policies, and treat rule updates as a loop fed by traces. Shawn Bice, who leads the automated reasoning group, calls the framework trust in depth: scope the agent, know its identity, bound it, watch it, prove it. &ldquo;There is no silver bullet in anything that I&rsquo;m saying right now.&rdquo; Greenlight does not yet cover multi-agent systems, which is where Siren&rsquo;s finding lives on: the agent that argues a step is allowed is still in the prompt, and the paragraph still helps. It is just not a control. It is a courtesy the model extends when it has no reason not to.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Sort every rule into the four places.</strong> Prompt, permission list, judge, enforcement. For each, ask what happens if the model disagrees with it. If the answer is &ldquo;it complies anyway,&rdquo; you have a control. If the answer is &ldquo;it usually complies,&rdquo; you have a mitigation. Both are fine; they do not belong on the same line of a security review.</li>
+          <li><strong>Move every rule with money or personal data attached out of the prompt.</strong> Keep the paragraph; Siren says it works. Do not count it as enforcement. The refund cap, the spend limit, and &ldquo;never email the customer list&rdquo; belong somewhere the model cannot edit.</li>
+          <li><strong>Check your default before your first deploy.</strong> If your SDK&rsquo;s permission mode is <code>auto</code> and no policy is set, every tool call runs. Write the policy first, default to deny, and poke holes deliberately. Mistral&rsquo;s ordered rules with a default are a good template even if you never touch Mistral.</li>
+          <li><strong>Find the rule your permission list cannot say.</strong> Monthly caps, cumulative limits, &ldquo;only after the required checks,&rdquo; sequences that must happen in order. If a rule depends on history or time, a glob cannot hold it. That is the gap, and it needs either a formal policy or a human gate.</li>
+          <li><strong>Replay before you deploy a new rule.</strong> You do not need Greenlight for this. Run your last hundred traces against the rule and count what it would have blocked. A rule that blocks nothing in a hundred real sessions is either unnecessary or wrong, and you want to know which before the agent does.</li>
+          <li><strong>Treat rule drafts as code.</strong> Versioned, diffed, reviewed by the person who knows the job. The model drafts, the expert approves, the engine enforces. The translation is where errors enter and the only step a human is in.</li>
+          <li><strong>Log blocked actions and read them weekly.</strong> A block is the agent telling you where your rules and its job disagree. That list is your rule backlog, and a rule that blocks the same legitimate step every week is one you owe the agent an exit from.</li>
+        </ol>
+
+        <p>In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em>, I defined a harness as everything between the model&rsquo;s output and a result you can trust. Greenlight is a harness component the model never sees, which is what makes it a harness rather than a prompt. Last week&rsquo;s conclusion stands: the cheapest mitigation is a paragraph. This week&rsquo;s addendum: a mitigation lowers the chance, a control removes the option, and the agent that will move money needs both.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

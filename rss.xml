@@ -5,8 +5,15 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Rules Moved Outside the Agent</title>
+      <link>https://abuiliazeed.github.io/blog/the-rules-moved-outside-the-agent.html</link>
+      <guid>https://abuiliazeed.github.io/blog/the-rules-moved-outside-the-agent.html</guid>
+      <description>AWS Greenlight enforces agent rules in an engine the model cannot see or change, with a mathematical proof attached to every allow or deny. Mistral's new agent runtime, announced the same day, runs every tool call without asking unless you write a policy first. Where a rule lives now matters more than what it says.</description>
+      <pubDate>Wed, 02 Dec 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Try Again. The Ranking Flips.</title>
       <link>https://abuiliazeed.github.io/blog/try-again-the-ranking-flips.html</link>
