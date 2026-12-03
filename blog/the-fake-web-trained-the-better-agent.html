@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Fake Web Trained the Better Agent — Abuiliazeed</title>
+  <meta name="description" content="Ai2 trained a 4-billion-parameter deep research agent entirely on a simulated web built from documents, with no teacher model and a $17.52 search bill. It transfers to the live web with no observed gap and lands within 0.9 points of a model nearly 100 times its size.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/the-fake-web-trained-the-better-agent.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/the-fake-web-trained-the-better-agent.html">
+  <meta property="og:title" content="The Fake Web Trained the Better Agent">
+  <meta property="og:description" content="Ai2 trained a 4-billion-parameter deep research agent entirely on a simulated web built from documents, with no teacher model and a $17.52 search bill. It transfers to the live web with no observed gap and lands within 0.9 points of a model nearly 100 times its size.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Fake Web Trained the Better Agent">
+  <meta name="twitter:description" content="Ai2 trained a 4-billion-parameter deep research agent entirely on a simulated web built from documents, with no teacher model and a $17.52 search bill. It transfers to the live web with no observed gap and lands within 0.9 points of a model nearly 100 times its size.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-03">December 3, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">The Fake Web Trained the Better Agent</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>Seventeen dollars and fifty-two cents. That was the entire search bill for training a research agent that now beats every open deep research agent on nine of ten benchmarks, including one built on a model thirty times its size. The same training run against the live web would have cost <strong>$4,548</strong> in search alone, waited <strong>186 seconds</strong> per search instead of 0.8, and produced a slightly worse agent.</p>
+
+        <p>The agent is <a href="https://allenai.org/blog/dr-tulu2" target="_blank" rel="noopener noreferrer">DR Tulu 2</a>, released Tuesday by the Allen Institute for AI. It has <strong>4 billion parameters</strong>. It never searched the live web during training. It was never distilled from a teacher. And it finishes within <strong>0.9 points</strong> of Qwen3.5-397B across ten benchmarks, a model with nearly a hundred times as many weights. The interesting artifact is not the model. It is the fake web the model learned on, and the machine that builds one from any pile of documents you already own.</p>
+
+        <p>Most teams training a domain agent assume the hard part is the model and the expensive part is compute. This release says the hard part is the environment, and that the environment is now something you can generate.</p>
+
+        <h2>The Live Web Was the Bottleneck, Not the GPU</h2>
+
+        <p>Open deep research agents learn by reinforcement learning: attempt a question, search, read, write an answer, get graded, adjust. Each attempt runs more than <strong>100 searches</strong>. A single training run generates roughly <strong>10 million queries</strong>. Ai2&rsquo;s first DR Tulu paid about <strong>$5,000</strong> per run in search fees, and the money was the smaller problem. Commercial search APIs rate-limit you; the paper models a ceiling of 300 requests per second. A rollout waits an average of <strong>186 seconds</strong> on search. The GPU sits idle while the agent waits for a page.</p>
+
+        <p>So researchers shortened the homework. Prior open research agents trained with context windows of <strong>16,000 to 64,000</strong> tokens and, in some cases, as few as <strong>10 tool calls</strong> per attempt. That was never a statement about what research requires. It was what the environment could afford. Long-horizon agent training did not stall because models could not handle long horizons. It stalled because the live web is slow and charges by the query.</p>
+
+        <p>DR-Anything, the framework Ai2 released alongside the model, replaces the live web with one you serve yourself. The leash came off: DR-Tulu2-4B trained with a <strong>128,000-token</strong> context and up to <strong>150 tool calls</strong> per attempt, two to eight times the context and fifteen times the steps of the agents it now beats.</p>
+
+        <h2>How to Build a Web Out of Documents</h2>
+
+        <p>The recipe starts with what every company already has: a document collection and a handful of seeds, which can be names, facts, or the documents people actually clicked on. Three things come out the other side.</p>
+
+        <p><strong>Questions and graders.</strong> For each seed, a pretrained research agent searches the collection, reads, and gathers facts with their sources. From those facts it writes a question that requires them, plus a reference answer for short questions or a grading rubric for reports. Ai2&rsquo;s example: starting from &ldquo;physiological parameters of capybara,&rdquo; the agent searched a corpus of scientific papers <strong>35 times</strong>, read <strong>17 pages</strong>, and collected <strong>75 facts</strong> from <strong>50 documents</strong>. It then wrote a question about whether the greater mass of capybaras in human-modified landscapes counts as a nutritional advantage, with <strong>20 rubric items</strong> for grading. The agent in training gets only the question. It has to find the evidence itself.</p>
+
+        <p><strong>Noise.</strong> Training on the supporting documents alone would give the agent an unrealistically clean search problem. So DR-Anything generates the queries an agent would plausibly run for each question, fetches the <strong>top 10 web results</strong> for every one of them, and adds those pages to the corpus before training starts. For the capybara question that meant <strong>11</strong> simulated queries and <strong>73</strong> mined pages, most of them irrelevant. The search API is paid once. After that the environment is served locally, with no per-search cost and no rate limit.</p>
+
+        <p><strong>A deliberately bad search engine.</strong> The environments use BM25, the lexical ranking algorithm from 1994 that runs on CPUs. The paper is explicit about why: a weaker retriever during training elicits stronger information-seeking, because evidence is not handed to the agent on the first query. A dense retriever would make training look better and transfer worse.</p>
+
+        <p>Two of those choices read as backwards. Add distractors. Weaken the tool. They are the same idea: in a training environment, difficulty is the curriculum, and the live web&rsquo;s noise is not a defect to clean up but the skill being taught.</p>
+
+        <h2>The Gap That Didn&rsquo;t Show Up</h2>
+
+        <p>The obvious objection is that simulation teaches simulation. Prior work found agents trained in simulated environments consistently underperforming those trained on the web, and Ai2 cites it. So they ran the comparison directly: three pairs of training runs, one pair each in General Web, Finance, and Science, same questions in each pair, one agent on the live web and one in the simulated environment, both evaluated afterwards on the live web.</p>
+
+        <p>After 200 updates, the simulated agent was ahead on all three: <strong>BrowseComp 37.3 vs 34.4</strong>, <strong>FinSearchComp 53.5 vs 49.1</strong>, <strong>FrontierScience-Research 23.7 vs 22.7</strong>. Averaged, <strong>38.2 vs 35.4</strong>. Ai2&rsquo;s phrase is &ldquo;no observed sim-to-real gap,&rdquo; and if anything the gap runs the other way. A second result matters as much: training on Wikipedia or on clean supporting documents alone scored lower on BrowseComp than training on the noisy collection. The distractors were not a concession to realism. They were the point.</p>
+
+        <p>The throughput numbers are what make this an infrastructure story rather than a research curiosity. On 16 rollout GPUs over 24 hours of training, the local environment completed <strong>320</strong> updates against <strong>211</strong> for cached web search, <strong>52 percent more</strong> at the same compute. The 95th-percentile time to assemble a batch fell from 11.0 to 8.5 minutes; the longest wait from 28.8 to 14.0. The search bill for building the datastores was <strong>$17.52</strong>, which is 35,030 queries at half a dollar per thousand, against an estimated <strong>$4,548</strong> for the 9.1 million searches the training run actually performed. About <strong>260 times</strong> less.</p>
+
+        <h2>No Teacher, Just Practice</h2>
+
+        <p>Every other open deep research agent does supervised fine-tuning first, learning from trajectories a stronger teacher generated, and then reinforcement learning. DR Tulu 2 skipped the teacher and went straight to RL from Qwen3.5-4B. The comparison against agents built on the same base model is the cleanest in the release: QUEST-4B and ABSeeker-4B average <strong>35.4</strong> and <strong>35.9</strong> with a 30-billion-parameter summarizer attached, and 32.4 and 24.2 without. DR-Tulu2-4B averages <strong>49.3</strong> with no summarizer at all. It reads raw pages with <code>grep</code> and <code>head</code>, the way a person would.</p>
+
+        <p>Where the gain comes from is the finding to keep. Without search, DR-Tulu2-4B scores <strong>7.9</strong>, barely above its base model at 6.9. With search, it scores <strong>48.8</strong> against the base model&rsquo;s <strong>31.4</strong>. The training put almost nothing in the weights. It taught the model to find and use what is already written down. For scale, GPT-6.1 Sol scores 37.3 without search and 65.7 with.</p>
+
+        <p>The skills also travel. Average score across the ten benchmarks went from <strong>30.8</strong> for the base model to <strong>42.7</strong> after General Web training, <strong>44.3</strong> after Science, and <strong>49.3</strong> after Finance. The Finance stage lifted FinSearchComp from 52.4 to 57.8, which you would expect. It also lifted FrontierScience-Research from <strong>28.8 to 39.0</strong>, which you would not. The Finance environment did not teach science. It taught how to read a long document and keep track of what matters, and that turns out to be a science skill too.</p>
+
+        <p>On one FrontierScience question about how the ALS-linked protein TDP-43 becomes pathological inside stress granules, the 4B agent ran <strong>24 searches</strong>, read <strong>26 pages</strong>, and wrote a nearly <strong>3,200-word</strong> answer that earned 10 out of 10 in all five graded runs. On a second, about drug targets in RAS-mutant cancer cells, 22 searches, 16 pages, 10 out of 10, four of five runs.</p>
+
+        <h2>What &ldquo;Open&rdquo; Had to Grow to Include</h2>
+
+        <p>The release is not a checkpoint. It is the weights, the DR-Anything framework, the three environments, the questions and rubrics, and the training code, under Apache 2.0. The part that was proprietary last year was never the 4B model. It was the environment, and that is the part they gave away.</p>
+
+        <p>The same lab made the same argument the next day with a different trade. <a href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener noreferrer">MolmoWeb 2</a> is a family of visual web agents in three sizes from 4B to 27B, trained with RL on live websites rather than simulated ones. Because real pages load slowly, they built an asynchronous RL setup that learns from finished attempts while other browser sessions are still running, about <strong>three times faster</strong> per step than the synchronous version, and a judge that grades an entire browsing attempt in one call instead of one call per screenshot. The 27B model went from <strong>64.8 to 75.3</strong> percent task success on Online-Mind2Web and from <strong>37.8 to 46.0</strong> percent perfect completion on Odysseys, ahead of Claude Opus 4.6&rsquo;s reported 44.5. A refusal rate that rose from <strong>61.9 to 95.5</strong> percent after adding <strong>4,000</strong> refusal examples held through an RL stage that rewarded only task completion. The release includes about <strong>34,000</strong> trajectories, the data pipeline, training code, and the evaluation harness.</p>
+
+        <p>Then there is the other kind of open. Amazon released <a href="https://webainews.com/amazon-releases-ergo-1-1t-open-weight-moe-model-for-agentic-coding/" target="_blank" rel="noopener noreferrer">Ergo</a> the same week, a 1.1-trillion-parameter mixture-of-experts model with 55 billion active per token, a 1M context, and a commercial license. It is a genuine release and the pricing is aggressive. It is also <strong>626 GB</strong> of weights in its smallest configuration, and it needs four GB300 or eight B200-class GPUs to serve. Amazon&rsquo;s claim is that it ranks first among US open-weight models on seven coding benchmarks, a qualifier that is carrying weight: Moonshot&rsquo;s Kimi K3.1 Pro beats it on Terminal-Bench 4.0 by <strong>17 points</strong>, 63.3 to 46.2.</p>
+
+        <p>None of that makes Ergo a bad model. It makes &ldquo;open&rdquo; two different products. One is open weights you cannot afford to run. The other is an open recipe that runs on a workstation and that you can rebuild, audit, and point at your own documents. For a team deciding what to bet on this quarter, the second one is the one that changes what you can do on Monday.</p>
+
+        <h2>What the Numbers Don&rsquo;t Cover</h2>
+
+        <p>Every number above is Ai2&rsquo;s own, from one lab&rsquo;s evaluation, and nobody has replicated it yet. &ldquo;No observed sim-to-real gap&rdquo; is three domains and three benchmarks. It is a strong result, not a law. The live web also drifts, so a comparison made in December may not hold in March.</p>
+
+        <p>The 49.3 average leads among open agents. It does not lead overall. GPT-6.1 Sol with search is at 65.7, and Tongyi DeepResearch is still ahead on BrowseComp-Plus by half a point. The honest claim is cost and ownership, not the frontier: a 4B model that fits on one GPU and matches a 397B general model on research tasks is a different economic proposition from an API, not a better one in every column.</p>
+
+        <p>And deep research is a friendly task for this method. It has a question, a searchable corpus, and a grader. The step that is hard to automate is the grader, and that does not go away because the environment is local. If your domain&rsquo;s &ldquo;done&rdquo; is a rubric a model can score, this recipe applies. If your &ldquo;done&rdquo; is a judgment call, you still need a human to write the rubric, and the quality of the agent is capped by the quality of that rubric.</p>
+
+        <p>One detail worth copying: during live-web evaluation, Ai2 excluded Hugging Face from search results because it hosts several of the benchmarks. Live-web evaluations have answer keys lying around. Yours probably do too.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>List the corpora you already own.</strong> Supplier PDFs, support tickets, competitor pages, contracts, past proposals, the internal wiki. Each is a training environment waiting for seeds. DR-Anything is the first time the step from &ldquo;we have documents&rdquo; to &ldquo;we have a search environment with graded questions&rdquo; is a script rather than a project.</li>
+          <li><strong>Write a hundred seeds.</strong> That was enough to move an agent in a new domain. Seeds should be the things people actually look up, not a taxonomy.</li>
+          <li><strong>Add the distractors on purpose.</strong> For every question, generate the queries an agent would plausibly run and pull the top ten results for each. A clean corpus teaches clean-search skills the live web does not reward.</li>
+          <li><strong>Make training retrieval harder than production retrieval.</strong> BM25 in training, whatever you run in production. The agent should learn to work for the evidence.</li>
+          <li><strong>Serve it locally and let the leash out.</strong> The 186-second wait is what capped agents at 10 tool calls. At 0.8 seconds, 150 calls and 128K of context became affordable. Whatever horizon you thought your model could not handle, check whether the environment was the thing that could not handle it.</li>
+          <li><strong>Measure with and without tools.</strong> 7.9 versus 48.8 is the whole argument. If your fine-tune moved the without-tools number and left the with-tools number flat, it learned facts. If it moved the with-tools number, it learned a skill.</li>
+          <li><strong>Train the second domain anyway.</strong> Finance training lifted Science by ten points. Document skills transfer; do not over-specialize before you have tested that.</li>
+          <li><strong>If you call it open, ship the environment.</strong> Weights without the corpus, the questions, and the rubrics are a demo. Weights with them are a recipe someone else can run.</li>
+        </ol>
+
+        <p>A harness is everything between a model&rsquo;s output and a result you can trust. A training environment is the same thing run backwards: everything between an attempt and a reward. The discipline transfers intact. Decide what the model can see and what it cannot. Decide what counts as done. Make the hard part hard on purpose. The team that treats its document pile as a training environment this quarter is doing harness engineering before the model ever ships.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

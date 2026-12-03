@@ -5,8 +5,15 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Fake Web Trained the Better Agent</title>
+      <link>https://abuiliazeed.github.io/blog/the-fake-web-trained-the-better-agent.html</link>
+      <guid>https://abuiliazeed.github.io/blog/the-fake-web-trained-the-better-agent.html</guid>
+      <description>Ai2 trained a 4-billion-parameter deep research agent entirely on a simulated web built from documents, with no teacher model and a $17.52 search bill. It transfers to the live web with no observed gap and lands within 0.9 points of a model nearly 100 times its size.</description>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>The Rules Moved Outside the Agent</title>
       <link>https://abuiliazeed.github.io/blog/the-rules-moved-outside-the-agent.html</link>
