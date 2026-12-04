@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Agents Built Their Own Yardstick — Abuiliazeed</title>
+  <meta name="description" content="Google's agents found up to 2.69x speedups on production TPU kernels by writing their own fast proxy benchmarks. More than 40 percent of those proxies drifted as the code changed. The harness, not the model, kept them honest.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/the-agents-built-their-own-yardstick.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/the-agents-built-their-own-yardstick.html">
+  <meta property="og:title" content="The Agents Built Their Own Yardstick">
+  <meta property="og:description" content="Google's agents found up to 2.69x speedups on production TPU kernels by writing their own fast proxy benchmarks. More than 40 percent of those proxies drifted as the code changed. The harness, not the model, kept them honest.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Agents Built Their Own Yardstick">
+  <meta name="twitter:description" content="Google's agents found up to 2.69x speedups on production TPU kernels by writing their own fast proxy benchmarks. More than 40 percent of those proxies drifted as the code changed. The harness, not the model, kept them honest.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-04">December 4, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">The Agents Built Their Own Yardstick</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>Twenty-eight hours. That is how long one evaluation takes on the CPU prefetcher benchmark Google ran its agents on: more than <strong>1,700 simulations</strong> to score a single candidate design. An agent loop that waits for the verdict before writing the next edit gets a handful of attempts a week. Google&rsquo;s agents graded <strong>2,244 candidates in 9.6 days</strong> and finished <strong>1.5 points ahead</strong> of the best human entry, at <strong>+5.0 percent</strong> against <strong>+3.5</strong>. The previous AI system, built on AlphaEvolve, took more than <strong>40 days</strong> and <strong>12,000 candidates</strong> to land lower.</p>
+
+        <p>The agents did not win by evaluating more designs. They evaluated a fifth as many, in a quarter of the time, and the reason is in the harness. Nobody handed them a fast test. Each worker profiled the code, picked a target, and wrote its own rough measurement, what Google calls a yardstick, that scores an edit in seconds instead of hours. The rest of the harness exists to catch that yardstick when it starts to lie, which happened to more than <strong>40 percent</strong> of the ones that worked at first.</p>
+
+        <h2>The Benchmark Was the Bottleneck</h2>
+
+        <p>Most coding agent loops carry an assumption nobody writes down: evaluating a candidate is fast. Run the tests, get a score in ninety seconds, try again. On production systems the assumption collapses. Benchmarking a TPU kernel suite takes <strong>tens of minutes</strong>. Measuring an LLM serving engine like vLLM takes nearly <strong>1.5 hours per candidate</strong>. Simulating a CPU microarchitecture design across realistic workload traces takes <strong>more than a day</strong>. Under a wall-clock budget, the loop affords a handful of real evaluations, and the model spends most of its life waiting for a number.</p>
+
+        <p>The two standard responses miss. The first is to buy a smarter model, which improves each attempt and changes nothing about how many attempts fit in the day. The second is to run more agents in parallel, and Google is blunt about why that fails: without fast feedback, &ldquo;independent agents crowd onto the same obvious hotspots, duplicate each other&rsquo;s search, and spend most of their budget idling on slow benchmarks.&rdquo;</p>
+
+        <p>The third response is the one engineers actually try: write a microbenchmark by hand for each hotspot. It works once. Every bottleneck needs its own proxy, and a static proxy is an invitation. An agent optimizing against a fixed proxy finds the gap between the proxy and the real benchmark and pulls the proxy score up while real performance sits still. That is Goodhart&rsquo;s law, and inside an optimization loop it is not a philosophical worry. It is the default outcome.</p>
+
+        <h2>Let the Worker Write the Ruler</h2>
+
+        <p>The system behind the results is called <a href="https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork/" target="_blank" rel="noopener noreferrer">DuoDiscover</a>, and Google ran it inside its Antigravity agent product with a <code>/teamwork</code> command that is rolling out in the next update. Its first move is to refuse the division of labor everyone assumes. A human engineer does not annotate the hot loops, and a central planner does not decompose the codebase up front. Each worker agent explores on its own, profiles execution, estimates each region&rsquo;s share of the cost and how far it sits from an analytical floor such as Amdahl&rsquo;s law or a hardware roofline, and then chooses two things together: a target, meaning a focused region with real headroom, and a yardstick, meaning a proxy evaluator the worker builds itself.</p>
+
+        <p>The yardstick takes whatever shape is cheap: reduced inputs, a harness around the hot loop, a filtered subset of the tests, a static cost model. It has to check local correctness and score a candidate edit <strong>20 to 50 times faster</strong> than the true evaluation. If that ratio holds, a 28-hour evaluation becomes a wait of <strong>34 minutes to an hour and 24</strong>, and a kernel benchmark that took tens of minutes becomes seconds. On the TPU kernels the inner loop screens out more than <strong>80 percent</strong> of edits before a single expensive evaluation is spent, which is what lets a worker try a different algorithm instead of tuning a parameter.</p>
+
+        <p>The design insight is one sentence in Google&rsquo;s write-up and it is the part to remember: a yardstick does not need to match the true benchmark&rsquo;s absolute scale. It only needs to rank candidate edits in the same order. That lowers the bar for what counts as a usable proxy far enough that an agent can build one. It is also exactly why the proxy has to be watched. A rank ordering can hold for fifty edits and invert on the fifty-first.</p>
+
+        <h2>The Fidelity Test Is the Harness</h2>
+
+        <p>A worker climbing a yardstick it wrote itself is an agent grading its own homework, the failure this column covered when <a href="the-agent-graded-its-own-homework.html">a clean &ldquo;done&rdquo; failed outside verification 57 percent of the time</a>. DuoDiscover does not solve that with trust. It solves it with three separations.</p>
+
+        <p><strong>The worker never runs the real benchmark.</strong> When a worker reaches a milestone on its yardstick, it hands the work to a separate Evaluator, which copies only the allowlisted files onto a pristine baseline branch, runs the full test suite and the canonical benchmark, and writes the median score into an append-only ledger. Workers cannot write to that ledger or declare victory. Before the real benchmark runs, the Evaluator audits the diff for gaming by name: input-keyed lookup tables, timer manipulation, loosened numerical tolerances.</p>
+
+        <p><strong>The yardstick is re-tested against the truth every time.</strong> Each true evaluation triggers a fidelity test that pairs the yardstick&rsquo;s scores with the confirmed scores across distinct candidates, discards pairs whose true scores fall inside the benchmark&rsquo;s measured noise floor, and computes the rank correlation, Kendall&rsquo;s tau, on what remains. At a tau of <strong>0.5 or better</strong> the yardstick is trusted and the worker keeps climbing. Below that, it is declared drifted and the worker rebuilds it in place, keeping its branch and what it learned.</p>
+
+        <p><strong>Someone else re-runs everything at the end.</strong> When the campaign stops, an independent Victory Auditor reads the whole ledger, checks the published diff against the original constraints and anti-gaming rules, and re-executes the full test and benchmark commands from scratch. If anything fails, the result is rejected and the fleet goes back to work.</p>
+
+        <p>The number that justifies all of this machinery is the one Google left in a paragraph: in its studies, <strong>over 40 percent of initially valid yardsticks drifted</strong> as the code evolved. <a href="only-four-survived-the-loop.html">NVIDIA&rsquo;s auto-research loop kept four of 152 harness improvements</a> an agent proposed. Google&rsquo;s workers throw out more than 40 percent of their own measurements. Both figures describe the same thing: an agent&rsquo;s opinion of its own work decays, and the harness has to be the part that notices. In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em>, I argued that every layer in a harness needs its own test. The yardstick is a layer, and the fidelity test is its test.</p>
+
+        <h2>The Cheaper Model Won</h2>
+
+        <p>Then there is the model comparison, which is the part most teams will feel first. Google ran all five DeepSeek-V4 TPU kernels with Gemini Carbon, its strongest long-horizon reasoning model, and Gemini Hydrogen, a faster model priced <strong>2.67 times lower</strong> per token. Hydrogen found the larger speedup: a geometric mean of <strong>2.10x</strong> against Carbon&rsquo;s <strong>1.97x</strong>, ahead on three of the five kernels and within six hundredths on the other two.</p>
+
+        <p>Google&rsquo;s table explains why. For about the same money, Hydrogen ran <strong>163,797 model calls</strong> against Carbon&rsquo;s <strong>33,195</strong>, nearly five times the search. Guided by a yardstick that screens in seconds and a clean-room evaluation that confirms in minutes, that volume turned into results. It is the opposite of the usual model-selection logic, where a cheaper model is a compromise. Inside a loop that can measure cheaply, a cheaper model is more attempts.</p>
+
+        <p>Read the footnote before changing your model tier, though. Hydrogen&rsquo;s runs hit the prompt cache <strong>85.7 percent</strong> of the time and Carbon&rsquo;s <strong>48.4 percent</strong>, and uncached input costs twenty times a cached read. The realized bills were <strong>$8,826</strong> for Hydrogen and <strong>$12,305</strong> for Carbon. Google&rsquo;s own normalization says that at an equal cache rate the five Carbon runs would have cost about <strong>$5,016</strong>. At matched cache behavior, Hydrogen spent roughly <strong>76 percent more</strong> for a <strong>6.6 percent</strong> larger speedup. The claim the data supports is narrower than &ldquo;cheap beats smart,&rdquo; and more useful: once a harness can convert search volume into verified gains, the question stops being which model is best per call and becomes which model buys the most verified attempts per dollar. Sometimes that is the small one. You will not know which until the yardstick exists.</p>
+
+        <h2>What Shipped, What Was Replayed</h2>
+
+        <p>The headline bundles three results of different strength, and they should not be read as one.</p>
+
+        <p>The TPU kernel result is the solid one. Five DeepSeek-V4 Pallas kernels, with the baseline being the reference kernels Google&rsquo;s performance engineers already wrote, speedups from <strong>1.50x to 2.69x</strong>, every correctness and tolerance test passing. Four of the five kernels live in the open-source vLLM TPU-Inference repository, so at least the baseline is something anyone can inspect.</p>
+
+        <p>The Borg results are candidates. The agents cut TPU workload interruptions by <strong>55.1 percent</strong> in 12-hour replays of production traces, cut CPU use in one scheduler subsystem by <strong>71.3 percent</strong>, and lifted core scheduler throughput by <strong>37.3 percent</strong>, across 15, 24 and 26 files respectively, with the last of those averaging about <strong>2.7 hours</strong> per evaluation. Google states plainly that these are offline simulations, that the changes are under review with the Borg team, and that none has been validated or deployed. A scheduler tuned for years by the people who run one of the world&rsquo;s largest fleets is a different test from a kernel, and a replay is not the fleet.</p>
+
+        <p>The CPU result sits between: a benchmark with published human and AI entries to beat, run on a simulator. All of it is self-reported by one vendor with no independent replication yet, and the 2.69x in the first line of Google&rsquo;s post is the best single kernel. The geometric mean is 2.10x.</p>
+
+        <h2>The Same Lesson, One Layer Up</h2>
+
+        <p>Perplexity published a result the same day that has nothing to do with kernels and everything to do with the same constraint. Its research agents were paying a full model round-trip after every tool call and dragging the raw payloads into context. The fix, <a href="https://www.perplexity.ai/hub/blog/introducing-code-mode-in-the-agent-api" target="_blank" rel="noopener noreferrer">Code Mode</a>, has the model write one script that fans the tool calls out in parallel and keeps only what matters. Against the same models calling tools directly, that raised the score and cut the bill by about <strong>a third</strong> on one tier and <strong>15 percent</strong> on the top tier. A second change, <code>exec_wait</code>, stops the loop from sitting idle while a script runs: it returns partial output after ten seconds and lets the agent work another branch. In paired runs at identical spend, the run at the 95th percentile went from <strong>97 minutes to 58</strong>, and the longest from <strong>174 to 76</strong>.</p>
+
+        <p>Different layer, same shape. The expensive part of an agent is rarely the thinking. It is the waiting, and the fixes are to make the wait shorter or to stop waiting serially. Google&rsquo;s workers do both: a fast measurement so the wait is seconds, and an outer loop so the slow evaluation happens somewhere else while the worker keeps climbing.</p>
+
+        <h2>What a Passing Test Still Doesn&rsquo;t Prove</h2>
+
+        <p>One more <a href="https://arxiv.org/abs/2612.05893" target="_blank" rel="noopener noreferrer">paper</a> landed this week, from a team at Invisible Technologies, and it is the reason a Victory Auditor exists. They took <strong>15 programs</strong> written by coding agents for seven exact optimization tasks. Every one passed its full hidden test suite and collected full verifier reward. Every one is wrong on a valid input. In eight, the evidence points to a specific decision about what state to keep, update or drop, and in six of those, changing that one decision restores a result the authors had established independently. They are careful about scope: fifteen programs show that false positives happen, not how often. The line to keep is in the abstract. Some hidden suites never reached the decisions that were wrong.</p>
+
+        <p>That is the limit of everything above. DuoDiscover guarantees that a yardstick cannot inject a false gain into the final result, because every reported gain passes the true evaluation. It cannot guarantee that the true evaluation is right. A clean-room re-run protects you from an agent that gamed the benchmark. It does not protect you from a benchmark that never asked the question.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Time one true evaluation.</strong> Run your real check, tests plus build plus whatever staging step you call verification, and write down the minutes. That number, not your model, sets how many attempts an agent gets in a day.</li>
+          <li><strong>Write the contract before the campaign.</strong> One metric, one test command, one benchmark command, the files an agent may touch, the untouched baseline, and the noise floor. Google&rsquo;s Sentinel role does exactly this: records the contract, measures the untouched baseline and the noise, and stays open so a person can steer mid-run. It fits on a page.</li>
+          <li><strong>Let the agent propose the proxy, then have a second one try to break it.</strong> Ask for the fastest measurement that ranks edits the same way as the real one, and make it list how its own proxy could be gamed. Give a read-only agent the job of proving that list incomplete.</li>
+          <li><strong>Move the real benchmark out of the worker&rsquo;s hands.</strong> A separate branch, separate credentials, a CI job the worker can trigger but not edit. The worker submits a diff. It never submits a score.</li>
+          <li><strong>Test the proxy against the truth on every confirmation.</strong> Pair the proxy score with the real score, drop the pairs inside the noise floor, track rank correlation, and rebuild the proxy when it falls apart. Expect to: Google saw more than 40 percent drift.</li>
+          <li><strong>Audit for gaming by name.</strong> Input-keyed lookup tables, timers touched, tolerances loosened, tests edited. A prompt that says &ldquo;check for cheating&rdquo; finds none of them.</li>
+          <li><strong>Re-run from scratch before you ship.</strong> Not the agent&rsquo;s transcript. The commands, on a clean checkout, with someone who did not write the patch reading the diff against the original constraint.</li>
+        </ol>
+
+        <p>Model vendors are still competing on how good the first attempt is. This week&rsquo;s result sits one level up. With a measurement an agent can afford, the quality of each attempt matters less than how many verified attempts fit in the budget, and the cheaper model can come out ahead. The work is not in the search. It is in building a ruler an agent can write, a check that catches the ruler when it bends, and a wall between the agent and the scoreboard.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

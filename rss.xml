@@ -5,8 +5,15 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Agents Built Their Own Yardstick</title>
+      <link>https://abuiliazeed.github.io/blog/the-agents-built-their-own-yardstick.html</link>
+      <guid>https://abuiliazeed.github.io/blog/the-agents-built-their-own-yardstick.html</guid>
+      <description>Google's agents found up to 2.69x speedups on production TPU kernels by writing their own fast proxy benchmarks, 20 to 50 times quicker than the real one. More than 40 percent of those proxies drifted as the code changed, and a cheaper model won because the harness turned its extra attempts into verified gains.</description>
+      <pubDate>Fri, 04 Dec 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>The Fake Web Trained the Better Agent</title>
       <link>https://abuiliazeed.github.io/blog/the-fake-web-trained-the-better-agent.html</link>
