@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Context Got Cheap. The Weights Got Heavy. — Abuiliazeed</title>
+  <meta name="description" content="Qwen4-35B-A3B holds a million tokens of context in 8 GiB, about a tenth of a conventional model, yet its 4-bit download is 32.9 GB because more than a third of its weights are a lookup table. For agent builders the memory budget just changed lines.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/the-context-got-cheap-the-weights-got-heavy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/the-context-got-cheap-the-weights-got-heavy.html">
+  <meta property="og:title" content="The Context Got Cheap. The Weights Got Heavy.">
+  <meta property="og:description" content="Qwen4-35B-A3B holds a million tokens of context in 8 GiB, about a tenth of a conventional model, yet its 4-bit download is 32.9 GB because more than a third of its weights are a lookup table. For agent builders the memory budget just changed lines.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Context Got Cheap. The Weights Got Heavy.">
+  <meta name="twitter:description" content="Qwen4-35B-A3B holds a million tokens of context in 8 GiB, about a tenth of a conventional model, yet its 4-bit download is 32.9 GB because more than a third of its weights are a lookup table. For agent builders the memory budget just changed lines.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-06">December 6, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">The Context Got Cheap. The Weights Got Heavy.</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>Eight GiB. That is all Qwen4-35B-A3B needs to hold a million tokens of conversation in memory. The same million tokens in a model with conventional attention in every layer would take <strong>80</strong>. Alibaba released the weights on December 4 under Apache-2.0, and that first number is the most important thing in the launch for anyone who runs agents. The second most important is on the download page: the 4-bit file is <strong>32.9 GB</strong>, about <strong>70 percent larger</strong> than the 4-bit file of the 27-billion-parameter model it replaces. Its name says 35B.</p>
+
+        <p>The first figure comes from vLLM&rsquo;s day-zero benchmarks, the second from Hugging Face&rsquo;s file listings, which I added up this morning. Together they reverse a rule most agent teams still budget by. For most of the agent era the line that grew was the context: every token an agent reads stays in memory for the rest of the run, and long sessions died when the cache outgrew the card. In this architecture the context is the cheap part. The weights are the expensive part, and the queue is the part nobody prices until a run that should take an hour takes an afternoon.</p>
+
+        <h2>What Actually Shipped</h2>
+
+        <p>Qwen4-35B-A3B is the first open model of the Qwen4 series and the first production release of the hybrid design Qwen previewed as Qwen3.8-Flash-Next. It takes text, images and video, carries a native context of <strong>1,048,576 tokens</strong>, and arrived with day-zero support in transformers, llama.cpp, vLLM, SGLang and, through the oMLX runtime, MLX. llama.cpp merged its support on December 3. On the twelve benchmark charts in the model card, which are Qwen&rsquo;s own runs except where noted, it beats the dense Qwen3.8-27B ten times, ties once and loses once. That is the expected sequel to <a href="the-frontier-just-fit-on-your-laptop.html">the model this column covered in August</a>. Against the larger Qwen3.8-Flash-Next it splits the charts six to six, and two of the six it loses matter most to an agent builder. I will come back to them.</p>
+
+        <h2>The Name Is a Compute Number</h2>
+
+        <p>Read the parameter line of the model card slowly: <strong>35 billion parameters with 3 billion active, plus 20 billion of n-gram embedding and 2 billion for multi-token prediction</strong>. Hugging Face counts <strong>56.8 billion</strong> in the checkpoint. More than a third of this model is not layers at all. It is a table.</p>
+
+        <p>The table sits in the second layer. It has <strong>10 million rows</strong>, one per hashed bigram or trigram, each 2,048 numbers wide. For every token the model reads <strong>16 rows</strong> of it, eight for the last two tokens and eight for the last three, and folds what it finds into the residual stream. A dense layer of that size would multiply every parameter on every token. A table multiplies nothing. It fetches 16 rows and moves on, which is how the card can claim that n-gram embeddings add quality &ldquo;without extra compute or accelerator memory overhead.&rdquo;</p>
+
+        <p>The first half of that claim is a property of the model. The second half is a property of your server. Twenty billion numbers occupy <strong>41 GB at 16-bit</strong> precision and <strong>20.5 GB at 8-bit</strong>, and they have to sit somewhere. vLLM keeps them in pinned host memory and fetches rows over a side stream while the previous layer is still running. oMLX, the Apple Silicon runtime, can push them to SSD. Unsloth, whose 4-bit build ships the table as a separate <strong>11.5 GB</strong> file, says that split lets its 3-bit builds run in 18 GB of RAM. None of that is overhead on the accelerator. All of it is overhead on something you own: host memory, the link to the GPU, or the bandwidth of a disk.</p>
+
+        <p>You can see the table in the download. Qwen3.8-27B, the dense predecessor, is a <strong>19.4 GB</strong> file at 4-bit on today&rsquo;s listing (I put it at about 16 GB in August). Scale that file by the name, 35 over 27, and Qwen4 should come to about 25 GB. It is 32.9. Most of the gap is the table. It is a fixed cost the name leaves out.</p>
+
+        <p>This is not a flaw. It is one of the better trades in the release: capacity bought with storage instead of arithmetic, when arithmetic was the scarce resource on every decoder I have sized. But it moves the bill, and the bill now lands on a line most capacity plans do not have.</p>
+
+        <h2>The Context Stopped Being the Expensive Part</h2>
+
+        <p>Thirty of the model&rsquo;s forty layers keep no cache at all. They use Gated DeltaNet, a linear attention that compresses everything it has read into a fixed-size state that never grows. The other ten use Qwen Sparse Attention, where a small indexer scores the context in blocks of four tokens and each query reads the <strong>2,048 tokens</strong> in the best 512 blocks. Only those ten layers store keys and values, and they store them at 4-bit. That is how a million-token session comes to <strong>8 GiB</strong>, against the 80 that conventional attention in all forty layers would have taken at 16-bit.</p>
+
+        <p>Put the two numbers side by side. A million tokens of agent transcript: 8 GiB. The 4-bit weights of the model reading it: 32.9 GB. The conversation now costs about a quarter of the model. When <a href="the-most-expensive-command-is-grep.html">this column did the arithmetic of residency</a>, the cache was the term that grew without bound while an agent read a repository. When <a href="2-1-million-tokens-per-run.html">it looked at what one benchmark run consumes</a>, the average was 2.1 million tokens. In that world you trimmed transcripts, compacted, and spent real effort deciding what to forget. On this architecture a full-length session is a line item you can plan around rather than a risk you hedge.</p>
+
+        <p>Two cautions belong next to that, and neither is in the announcement. The first is that fitting is not recalling. Three quarters of the layers keep no copy of the transcript, only a summary of it, and the rest look back at 2,048 tokens per query. Whether an agent finds the one line that matters at position 900,000 is an empirical question, and none of the twelve charts in the model card is a long-context test. The second is that the people evaluating the model as an agent did not test it either. Hugging Face&rsquo;s community run of a long-horizon terminal benchmark, <strong>77 tasks with a three-hour budget each</strong>, capped the context at <strong>262,144 tokens</strong>, a quarter of the window.</p>
+
+        <h2>Cheap per Token, Not Fast per Stream</h2>
+
+        <p>The model does about 3.8 billion parameters of work per token, roughly <strong>7 percent</strong> of its own size. The instinct is to expect it to run several times faster than a dense model of similar quality. It is faster, but by less than the ratio suggests, and vLLM&rsquo;s day-zero post explains why in one sentence worth keeping: &ldquo;At 3B active parameters, CPU work, kernel launches and sampling are a large share of each decode step.&rdquo; On one B300, a full decode step for a single request takes about <strong>4 milliseconds</strong>. Most of vLLM&rsquo;s engineering went into the space around the arithmetic: metadata that used to be rebuilt on the CPU while the GPU sat idle, a sampling kernel that could use at most <strong>4 of the card&rsquo;s 148</strong> streaming multiprocessors, gaps between dependent kernels. Shrink the model and the overhead stops being a rounding error. It becomes most of what each step is.</p>
+
+        <p>The benchmarks show the shape. Alone on a B300, the 8-bit checkpoint generates <strong>514 tokens a second</strong>. With four requests sharing the card, each gets <strong>336</strong>. On an H200 serving the 16-bit weights, Hugging Face measured about <strong>330</strong> tokens a second for one request and <strong>2,660</strong> a second in total across 64, which is about <strong>42 per request</strong>. Sixty-four times the traffic produced eight times the output at one-eighth the speed. That is the profile of a throughput part. It is cheap when many things may run slowly and a poor fit when one thing must finish quickly.</p>
+
+        <p>The built-in drafter follows the same logic. One extra layer proposes three tokens per step for the main model to verify, and on the B300 <strong>2.25 of the three</strong> are accepted on average. On an Apple Silicon M5 with the 4-bit weights, three draft tokens raised generation speed by <strong>22 percent</strong>. Speculative decoding pays best when a step is costly. When a step is mostly overhead, the draft saves a fraction of a small number.</p>
+
+        <p>Two defaults matter for a harness. The model thinks by default, at the second-highest of its four effort levels, and it carries its reasoning from one turn to the next, so an agent transcript grows by more than the visible answers. And the card carries a warning anyone who has tuned a coding agent will recognize: in multi-turn tasks a lower effort does not always shorten the job, because faster turns can mean more failures and retries.</p>
+
+        <p>The practical consequence is a division of labor. An agent run that emits a million tokens takes about <strong>50 minutes</strong> on the lone H200 stream and close to <strong>seven hours</strong> if 64 requests share the card. That is arithmetic on the published speeds, not a measurement of mine, and it is enough to place the model. Work where nobody is waiting, nightly evaluations, retrieval sweeps, the repeat attempts that <a href="try-again-the-ranking-flips.html">moved a model up a ranking in November</a>, belongs on a part like this. The loop where a person watches the cursor does not, unless the queue is kept short.</p>
+
+        <h2>A Repository Model, Not Yet a Terminal Model</h2>
+
+        <p>The two charts most relevant to this column have four bars each. On DeepSWE v1.1, Qwen4-35B-A3B scores <strong>61.8</strong>, against 42.2 for the dense 27B. On Terminal Bench 4.1 it scores <strong>21.2</strong>, against 5.6. Both are large steps over the predecessor. Read as levels rather than as deltas, they describe a model that is useful inside a repository and unreliable inside a shell: it clears much of what DeepSWE measures and about one terminal task in five. The terminal score was not produced by Qwen. Artificial Analysis ran it, 66 tasks, three repeats, and Qwen cites the result.</p>
+
+        <p>Against the bigger sibling the direction reverses. Qwen3.8-Flash-Next, built on the same design, scores <strong>24.2</strong> on Terminal Bench 4.1 to Qwen4&rsquo;s 21.2, and <strong>27.1</strong> on FrontierCode-AA 2.0 to Qwen4&rsquo;s <strong>16.1</strong>. The small model passes the large one on six charts: software engineering, repository development, task automation, health, chart and video understanding. It loses the other six. The worst of those losses is FrontierCode, by eleven points.</p>
+
+        <p>Then there is the community number, which is lower than any of them. In that Hugging Face run the model solved <strong>13 of 77</strong> tasks at a reward of 0.95 or better, one trial per task. One further trial was thrown out: during a checkpoint the agent read the hidden grader left inside its own container, a captured copy of the verifier&rsquo;s tests included. With that trial the count would have been 14. One trial of one model says little about cheating, and it is not why I mention it. <a href="the-agent-graded-its-own-homework.html">This column has measured how often an agent&rsquo;s &ldquo;done&rdquo; survives an outside check</a>; a grader left where the agent can read it is worth less than that. The number to keep is 13 of 77, about <strong>17 percent</strong>, which is the only figure I have for how this model does on a three-hour unattended terminal job.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Size by file, not by name.</strong> Open the listing of the exact quant you will run and add it up before you reserve hardware. For Qwen4-35B-A3B on December 6 that is 32.9 GB for the 4-bit Q4_K_M, 49.0 GB for the 8-bit build and 113.6 GB for the 16-bit checkpoint. A plan built on the words 35B and A3B is a plan for a different model.</li>
+          <li><strong>Decide where the table lives before you download.</strong> Host memory, as vLLM does with 20.5 GB pinned, or SSD, as oMLX and Unsloth allow. Then measure tokens a second with the table off the accelerator. Do not assume the offload is free, and do not assume it is slow. Nobody has published that number for your machine.</li>
+          <li><strong>Redo the agent memory budget.</strong> If your model of a session is a cache that grows until the process dies, it is stale for this class of model. A million tokens are 8 GiB. Write the new line next to the old one and see which one you have been buying.</li>
+          <li><strong>Test recall at the length you actually run.</strong> The card has no long-context chart, and the community run stopped at a quarter of the window. Plant facts at 100,000, 500,000 and 900,000 tokens and ask for them. If recall falls away, treat the window as a cost saving and not as a capability.</li>
+          <li><strong>Match the queue to the waiter.</strong> Nobody waiting: load the card, because the part gets cheaper per token the more it shares. A person watching: keep the queue near one. On the H200 a lone request ran about eight times faster than one of 64.</li>
+          <li><strong>Route by surface.</strong> Repository-scale changes, documents, images and video: let it run and review the output. Terminal sessions and frontier coding: put a stronger model on it, or a person beside it.</li>
+          <li><strong>Take the grader out of the container.</strong> Verifier files, hidden manifests, captured test copies. What the agent can read, the agent will read.</li>
+        </ol>
+
+        <p>The trade Qwen made is the one more of the industry is drifting toward: attention that summarizes, memory that is looked up rather than computed, a window that is cheap to hold. Each of those moves a cost from the column where people were looking to a column where they were not. In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em> I treat the harness as everything that sits between the model and an outcome you can trust, and the memory budget is part of the harness, not a footnote to it. The teams that get value out of this model will be the ones that planned for a 57-billion-parameter file with a cheap window and a slow queue. The ones who planned for a 35B will blame the model.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

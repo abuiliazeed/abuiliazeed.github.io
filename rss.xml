@@ -5,8 +5,15 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Context Got Cheap. The Weights Got Heavy.</title>
+      <link>https://abuiliazeed.github.io/blog/the-context-got-cheap-the-weights-got-heavy.html</link>
+      <guid>https://abuiliazeed.github.io/blog/the-context-got-cheap-the-weights-got-heavy.html</guid>
+      <description>Qwen's new open model holds a million tokens of an agent session in 8 GiB, a tenth of the old cost, while its 4-bit download grew to 32.9 GB, 70 percent larger than the 27B model it replaces. The transcript stopped being the expensive part of a run. The weights and the queue took over.</description>
+      <pubDate>Sun, 06 Dec 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>The Fake Secret That Stops the Agent</title>
       <link>https://abuiliazeed.github.io/blog/the-fake-secret-that-stops-the-agent.html</link>
