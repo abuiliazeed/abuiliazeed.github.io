@@ -5,8 +5,15 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Read-Only Tool Ran the Repo's Program</title>
+      <link>https://abuiliazeed.github.io/blog/the-read-only-tool-ran-the-repos-program.html</link>
+      <guid>https://abuiliazeed.github.io/blog/the-read-only-tool-ran-the-repos-program.html</guid>
+      <description>The official MCP servers shipped 32 security advisories on Friday, every critical one in the Git server, where a status call marked read-only could run a program named in the repository's own config. It is the sixth time in six weeks the maintainers have published security fixes for code the README calls an educational example, and the fix is a list that keeps growing.</description>
+      <pubDate>Mon, 07 Dec 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>The Context Got Cheap. The Weights Got Heavy.</title>
       <link>https://abuiliazeed.github.io/blog/the-context-got-cheap-the-weights-got-heavy.html</link>

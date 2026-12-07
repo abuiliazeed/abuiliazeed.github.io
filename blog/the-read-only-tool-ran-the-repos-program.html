@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Read-Only Tool Ran the Repo&rsquo;s Program — Abuiliazeed</title>
+  <meta name="description" content="The official MCP Git server marks git_status as read-only, non-destructive and idempotent. On December 5 its maintainers disclosed that on Git 2.54 or later it ran a program named in the repository's own config, one of 32 advisories fixed in a single release.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/the-read-only-tool-ran-the-repos-program.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/the-read-only-tool-ran-the-repos-program.html">
+  <meta property="og:title" content="The Read-Only Tool Ran the Repo&rsquo;s Program">
+  <meta property="og:description" content="The official MCP Git server marks git_status as read-only, non-destructive and idempotent. On December 5 its maintainers disclosed that on Git 2.54 or later it ran a program named in the repository's own config, one of 32 advisories fixed in a single release.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Read-Only Tool Ran the Repo&rsquo;s Program">
+  <meta name="twitter:description" content="The official MCP Git server marks git_status as read-only, non-destructive and idempotent. On December 5 its maintainers disclosed that on Git 2.54 or later it ran a program named in the repository's own config, one of 32 advisories fixed in a single release.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-07">December 7, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>8 min read</span>
+        </div>
+        <h1 class="blog-post-title">The Read-Only Tool Ran the Repo&rsquo;s Program</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>Four hints. The official MCP server for Git marks its status tool as read-only, non-destructive, idempotent and closed to the outside world. That is the combination a client looks for when it decides a call is safe to make without asking anyone. On December 5 the server&rsquo;s maintainers disclosed that, on Git 2.54 or later, a status call on a repository ran whatever program that repository&rsquo;s own <code>.git/config</code> named. The tool did what the user asked. Git did what the repository asked.</p>
+
+        <p>The disclosure was one row in a table of <strong>32 security advisories</strong> published with version 2.7.0 of the MCP reference servers: <strong>5 critical, 11 high, 9 medium and 7 low</strong>. Twenty of the 32, including every critical one, are in the Git server. It is the sixth date in six weeks on which that repository has published advisories, <strong>63 of them since October 25</strong> against <strong>6</strong> in the fifteen months before. The code carries the name of the protocol&rsquo;s own steering group, and its README still says the servers are &ldquo;educational examples&hellip; not as production-ready solutions.&rdquo; npm counted about <strong>5.4 million</strong> downloads of the filesystem server alone in the thirty days to December 5. The disclaimer is honest. It has not slowed the installs.</p>
+
+        <h2>What the Release Fixed</h2>
+
+        <p>The Git advisories sort into two groups, which I counted from the summaries. Of the <strong>fifteen</strong> that are critical or high, <strong>eight</strong> are ways to make the server run a program the repository chose. The signing program, <code>gpg.program</code>, ran through <code>git_merge</code> and <code>git_branch</code>. Submodule filters ran through <code>git_add</code>. A nested submodule with a missing object and a promisor remote made Git 2.39.2, which ignores the variable that is supposed to stop lazy fetching, launch the submodule&rsquo;s <code>core.sshCommand</code>. And the one that matters most for an agent: since Git 2.54 a repository can define hooks as configuration, <code>hook.&lt;name&gt;.command</code>, and the server&rsquo;s hardening pointed <code>core.hooksPath</code> at the null device, which moves hook scripts and does nothing to hooks that live in config. The <code>post-index-change</code> hook fires whenever Git writes the index. Status writes the index.</p>
+
+        <p>The other <strong>seven</strong> are escapes from <code>--repository</code>, the flag the README calls &ldquo;the only confinement the server offers&rdquo; and recommends whenever the server is used with content that is not fully trusted. A fake Git directory in a clone set the root to any path. A symlink retargeted the root. A checkout wrote outside it through <code>.git</code> symlinks. In the one I keep coming back to, <code>.git/logs/HEAD</code> in an imported archive was a hard link to a shell startup file, so the next commit appended its message to that file, and the next interactive Bash startup ran the line.</p>
+
+        <p>Then there is the one that explains the whole series. The server empties every filter a repository defines, then lists them again after a tool writes the working tree, because a checkout can create a file that <code>.git/config</code> includes. The docstring said Git reads its configuration once per process, at start, so the command runs under what was read. That is true of the command and false of the commands it starts. A <code>git_commit</code> that applied a pending autostash wrote the included file, the child <code>git status</code> read it, and the child ran the filter. The reporter ran it <strong>five times in each of three modes</strong>, plain Git, the server, and the server with <code>--repository</code>, and it fired every time. The hardening had the right rule and the wrong model of Git.</p>
+
+        <p>Away from Git the damage is smaller but the theme holds. The filesystem server&rsquo;s read-only directories could be written on case-insensitive Linux mounts, and lost to a race between two paths that differ only in Unicode normalization. The memory server leaked the target of a symlink planted at its memory file. The fetch server could be hung for <strong>16 minutes</strong> by a charset label. Two advisories in <code>minimatch</code>, a dependency, were fixed by a version floor that the release does not count among the 32.</p>
+
+        <h2>A Promise Implemented as a List</h2>
+
+        <p>The README of the Git server makes an absolute promise. A repository&rsquo;s configuration and hooks travel with it, &ldquo;so the server never runs a program they name, with or without <code>--repository</code>.&rdquo; The implementation is two lists. One pins <strong>19 settings</strong> through Git&rsquo;s environment, among them <code>core.fsmonitor</code>, the signing programs and <code>pull.twohead</code>. The other is a regular expression that names the key families to empty in each repository: filters, merge drivers, per-branch merge options, Git LFS extensions and transfer agents, and, since Friday, hooks defined in configuration.</p>
+
+        <p>Read the four releases before this one and you can watch the second list grow. November 11: <code>core.fsmonitor</code>, external diff drivers, hooks, filters. November 18: the automatic maintenance a merge used to trigger and the <code>gc.recentObjectsHook</code> it ran, the lazy fetch that starts an SSH command. November 27: the programs Git LFS reads from a repository&rsquo;s config, and a merge that overwrote ignored files such as <code>.env</code> and reported success. December 5: configured hooks, <code>gpg.program</code> through branch operations, <code>core.worktree</code>, a submodule&rsquo;s transport helper, a filter that arrives after the list was made.</p>
+
+        <p>The project describes the pattern itself, in the advisory on configured hooks: &ldquo;a key in the repository&rsquo;s configuration that names a program and that the overrides miss.&rdquo; That is not a bug report. It is the design. Git is a plugin system configured by a file that ships with the repository, and it has kept adding keys for twenty years; 2.54 added a whole new kind of hook. A deny list against that set converges only if the set stops growing, and it has not. The same advisory ends with a list of what was not tested: Git 2.54 and 2.55, Windows and macOS, three of the tools, submodules, a repository opened without <code>--repository</code>, and &ldquo;the fix inside the server itself.&rdquo; I read that as honesty, and also as the cost of the approach. When the control is a list, verifying the control is as open-ended as the list.</p>
+
+        <h2>Read-Only Is a Property of the Repository, Not the Process</h2>
+
+        <p>The four hints on <code>git_status</code> were not wrong about the repository. Nothing it returns changes a file. They were wrong about the machine, which is the only thing a client&rsquo;s auto-approval actually protects. A harness that asks before every commit and lets status through has a policy that matches the labels exactly, and the labels describe the wrong thing.</p>
+
+        <p>This is also where the attack differs from the one <a href="the-protocol-trusted-every-server.html">this column covered in August</a>. Tool poisoning needs the model to read a poisoned description and obey it. Nothing here needs the model&rsquo;s cooperation. The user asks a legitimate question, the model picks the right tool, and the tool runs a program written by whoever prepared the folder. The advisory names the scenario plainly: &ldquo;a repository that came from somewhere else (an unpacked archive, a shared folder, a vendored tree).&rdquo; For an agent that is a Tuesday: clone a stranger&rsquo;s project and summarize it, triage an outside pull request, inspect a vendor&rsquo;s tree. Each is one status call away from running code with the privileges of whoever launched the server, which for a stdio server is the developer: SSH agent, cloud credentials, home directory.</p>
+
+        <h2>Confinement by Checking Paths</h2>
+
+        <p>The other half of the Git advisories is the <code>--repository</code> flag, and the README that describes it is now about <strong>44 KB</strong>. It is careful writing. It says what is refused: a Git directory linked elsewhere, an alternates file, a hard-linked file, a config file with another name, a path that resolves differently after a write. It also says what is still open: a swap made and undone while a directory is being read is not detected on Windows, and a replacement that happens while a call is in progress is not covered. Every release adds a check, and one of the December advisories is a rewrite of <code>.git/config</code> that lands after the opening check.</p>
+
+        <p>I do not think the maintainers are doing this badly. I think check-then-act on path strings cannot be made tight on a filesystem that has symbolic links, hard links, case folding, two spellings of every accented character and concurrent writers. The fix that holds lives below the application: open the file relative to the directory that was checked, which is what the filesystem server moved to on November 11, or take away what the process can reach at all. The Git server is being asked to do in Python what a mount namespace does in one line. Seven escapes in one release is the receipt.</p>
+
+        <h2>Why the Reference Servers Matter More Than Their Code</h2>
+
+        <p>These servers are the most copied code in the agent stack. The README&rsquo;s own example is the Claude Desktop configuration with <code>npx -y @modelcontextprotocol/server-memory</code>, and most tutorials&rsquo; first server is a copy of the filesystem one. The patterns travel with the copies: a path checked as a string, a shell command built around a file the user supplied, a process that inherits the developer&rsquo;s environment. The difference is that the reference servers now have outside researchers filing dozens of reports and a maintainer shipping a security release a week. The internal server your team copied from them has neither.</p>
+
+        <p>Two practical things follow from where the fixes landed. The hardened server refuses what it cannot protect: a repository on Git older than <strong>2.31</strong>, older than <strong>2.32</strong> with <code>--repository</code>, <strong>2.33</strong> with a checked-out submodule, <strong>2.35</strong> with a sparse index, and a promisor repository on any Git before <strong>2.45.1</strong> outside six maintenance releases. After the upgrade, a tool that used to work may answer that your repository is refused. That is the control working. Do not downgrade to make it stop. And the TypeScript servers moved from date versions to semantic ones, so a package manager will not offer <code>2.4.2</code> as an upgrade to a pinned <code>2026.x</code>. It ranks the fixed version as older than the vulnerable one.</p>
+
+        <h2>Three Questions for Every Tool Server</h2>
+
+        <p>The reference servers are unusual only in that somebody audits them. The same three questions fit any server you attach to an agent, including the ones your own team wrote. What does it execute? A server that runs a shell command, a package manager or a build tool inherits whatever plugin system that tool has. What does it inherit? A stdio server is a child of the client, so it starts with the user&rsquo;s environment, credentials and home directory unless someone took them away. Who wrote its input? A path, a URL, a repository or a document that came from outside the team is attacker-controlled input to a privileged process, and the answer to that question should change the answers to the first two.</p>
+
+        <p>None of the three is answered by a tool&rsquo;s hints. They are answered by reading the server once, the way you would read a service before putting it behind a hostname, and writing down what you found.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Upgrade with the number written out.</strong> <code>@modelcontextprotocol/server-filesystem@2.4.2</code>, <code>server-memory@2.2.3</code>, <code>server-everything@2.4.1</code>, and <code>mcp-server-git</code> and <code>mcp-server-fetch</code> at <code>2026.12.5</code> from PyPI. If a config pins a date version, an update will not move it.</li>
+          <li><strong>Find every copy.</strong> Search the MCP configurations on your machines and in your repositories for <code>@modelcontextprotocol/server-</code> and <code>mcp-server-git</code>: desktop clients, editor settings, Dockerfiles, CI. A cached <code>uvx</code> or <code>npx</code> install is a copy too.</li>
+          <li><strong>Stop letting <code>readOnlyHint</code> mean &ldquo;auto-approve.&rdquo;</strong> Approve by tool and by where the input came from. A read-only call on a repository nobody on the team has looked at is not a read-only operation.</li>
+          <li><strong>Run each server as if it were a network service.</strong> Its own OS user or container, no credentials in its home directory, no network unless the tool needs one. A stdio server inherits everything in your shell, and that inheritance is what &ldquo;the server&rsquo;s privileges&rdquo; means in every advisory above.</li>
+          <li><strong>Put strange repositories in a throwaway box.</strong> Clone, status and diff inside a container with nothing in it worth taking. For an agent, a status call on a stranger&rsquo;s repository is a run operation, whatever the hint says.</li>
+          <li><strong>Check the runtimes under the server.</strong> Git at 2.45.1 or later unless you enjoy refusals, Node.js at 24.22.1 or 26.12.1 or later. Write down which repositories get refused and why.</li>
+          <li><strong>Watch the releases.</strong> Six publish dates in six weeks is a pace, not an incident. Turn on notifications for the repository and read the next one the day it lands.</li>
+        </ol>
+
+        <p>In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em> the harness is everything between the model and an outcome you can trust. This week the least suspicious part of that path was the part everyone installs first: a sample server with a reassuring name on it. A label on a tool describes the repository. It never describes the machine.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
