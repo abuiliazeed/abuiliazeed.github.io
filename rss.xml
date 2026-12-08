@@ -5,8 +5,15 @@
     <link>https://abuiliazeed.github.io/blog.html</link>
     <description>Writing about agent-first software development, product management, and building with AI.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://abuiliazeed.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Your Harness Has an Expiry Date</title>
+      <link>https://abuiliazeed.github.io/blog/your-harness-has-an-expiry-date.html</link>
+      <guid>https://abuiliazeed.github.io/blog/your-harness-has-an-expiry-date.html</guid>
+      <description>Microsoft Research stripped the harness down to a 200-word prompt, one bash tool and an editable transcript, and beat Codex, Claude Code and Gemini CLI in all 11 settings at 49 percent lower cost. On weaker models the same harness loses by five to seven points. The presets were tuned for a model that no longer exists.</description>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>The Read-Only Tool Ran the Repo's Program</title>
       <link>https://abuiliazeed.github.io/blog/the-read-only-tool-ran-the-repos-program.html</link>

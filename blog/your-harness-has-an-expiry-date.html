@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Harness Has an Expiry Date — Abuiliazeed</title>
+  <meta name="description" content="Microsoft Research's Freehand gives a frontier model a 200-word prompt, one bash tool and an editable transcript, and outscores Codex, Claude Code and Gemini CLI in all 11 settings at 49 percent lower cost. On weaker models the same harness loses by five to seven points.">
+  <meta name="author" content="Abuiliazeed">
+  <link rel="canonical" href="https://abuiliazeed.github.io/blog/your-harness-has-an-expiry-date.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abuiliazeed.github.io/blog/your-harness-has-an-expiry-date.html">
+  <meta property="og:title" content="Your Harness Has an Expiry Date">
+  <meta property="og:description" content="Microsoft Research's Freehand gives a frontier model a 200-word prompt, one bash tool and an editable transcript, and outscores Codex, Claude Code and Gemini CLI in all 11 settings at 49 percent lower cost. On weaker models the same harness loses by five to seven points.">
+  <meta property="og:site_name" content="Abuiliazeed">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Your Harness Has an Expiry Date">
+  <meta name="twitter:description" content="Microsoft Research's Freehand gives a frontier model a 200-word prompt, one bash tool and an editable transcript, and outscores Codex, Claude Code and Gemini CLI in all 11 settings at 49 percent lower cost. On weaker models the same harness loses by five to seven points.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand">Abuiliazeed</a>
+      <div class="navbar-links">
+        <a href="../index.html#books">Books</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../blog.html" style="color: var(--color-text); font-weight: 500;">Blog</a>
+        <a href="https://github.com/abuiliazeed" target="_blank" rel="noopener noreferrer" class="navbar-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+
+      <header class="blog-post-header">
+        <div class="blog-post-meta">
+          <time datetime="2026-12-08">December 8, 2026</time>
+          <span class="meta-sep">·</span>
+          <span>9 min read</span>
+        </div>
+        <h1 class="blog-post-title">Your Harness Has an Expiry Date</h1>
+      </header>
+
+      <article class="blog-post-body">
+
+        <p>Five points and half the bill. That is what a team at Microsoft Research gained, in score and in cost per task, by taking the harness away from three frontier models. The harness they built to prove it, called <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">Freehand</a>, gives the model a prompt of about 200 words, one bash tool whose timeout the model sets itself, a transcript it can edit, and a one-line meter after every turn. Nothing else. Against the harnesses the model makers ship for their own models, Codex, Claude Code and Gemini CLI, it scored higher in all eleven settings the paper tested, by <strong>5.1 points</strong> on average at <strong>49 percent lower cost</strong>, and it was the fastest on average. The paper was submitted on December 1. The repository had about six thousand stars when I checked this morning.</p>
+
+        <p>Then comes the result most of the coverage skipped. Run the same bare harness on a weaker model and it loses. On Terminal-Bench 4, GPT-6 Sol with Codex scores <strong>34.9</strong> against <strong>29.2</strong> for the same model in Freehand. Claude Sonnet 5.5 with Claude Code scores <strong>41.6</strong> against <strong>34.9</strong>. DeepSeek V4.1 Flash with its own harness scores <strong>28.9</strong> against <strong>23.8</strong>. The same harness is worth five points to a frontier model and costs five to seven points to the tier below it.</p>
+
+        <p>The popular reading of the paper is that the shell beat the tool suite, or that MCP lost. I think it says something less convenient. Every harness is tuned to the model that existed when it was written. The presets that carried last year&rsquo;s model are a tax on this year&rsquo;s, and the tax grows with every release. Your harness has an expiry date, and nobody prints it on the package.</p>
+
+        <h2>Three Decisions Made Before the Model Wakes Up</h2>
+
+        <p>The authors audited eight harnesses by reading their source and capturing the requests they send. Every one of them decides three things for the model before the task is in view. The first is strategy: the rules in the system prompt about how to work. Gemini CLI prescribes a research, strategy, execution lifecycle. Codex codifies a search-first habit, parallel batching and testing rules. Claude Code requires a file to be read before it is edited and prefers its own file tools to the shell. Pi, light by comparison, still tells the model to use <code>read</code> instead of <code>cat</code>. The second is execution: a fixed vocabulary of tools and a fixed limit on how long a command may run. The third is memory. The transcript is append-only, and when it reaches a threshold a compactor summarizes it: at 90 percent of the window in Codex, 80 in DeepSeek Harness, about 33,000 tokens before the limit in Claude Code.</p>
+
+        <p>None of these is a mistake. Each one prevents an error that a 2025 model made constantly: hanging on an interactive prompt, paging a file with the wrong tool, running the context over. The paper&rsquo;s framing is the part worth keeping. A preset pays off as long as the errors it prevents outweigh the correct adjustments it blocks. That balance is a property of the model, and the model changes every few months while the preset stays.</p>
+
+        <p>Subtraction was already the direction: <a href="harness-is-shrinking.html">in July</a> LangChain cut 65 percent of its agent harness&rsquo;s prefix and Anthropic deleted over 80 percent of Claude Code&rsquo;s prompt for its newer models with no loss on their evaluations. Those were vendors trimming their own work. Freehand measures how far the trimming goes if you do not stop at the edges.</p>
+
+        <h2>The Prefix Is the Small Part of the Bill</h2>
+
+        <p>Start with what arrives before the task. Codex sends about <strong>15,100 tokens</strong> and <strong>23 tools</strong>. Claude Code sends about <strong>8,500 tokens</strong> and <strong>22 tools</strong>. Gemini CLI <strong>9,500</strong> and <strong>16</strong>. Freehand sends about <strong>350 tokens</strong> and one tool. <a href="harness-is-not-neutral.html">When this column counted Claude Code&rsquo;s overhead in July</a> it came to 33,000 tokens in front of a 22-character prompt. The number has moved. The shape has not, and the prefix rides on every turn of a run.</p>
+
+        <p>The larger part of the saving is what a model does with a general tool instead of a control panel. On Agents&rsquo; Last Exam, <strong>85.1 percent</strong> of Freehand&rsquo;s calls ran multi-stage pipelines or scripts the model had written, against <strong>51.5 percent</strong> for Codex. On OSWorld 2.1 with GPT-6-astra, the cumulative input over the benchmark fell from <strong>12.66 million tokens to 1.11 million</strong>, a 91 percent drop, while the score rose from 68.3 to 76.2. On one side the model spent turns operating a panel. On the other it wrote the program.</p>
+
+        <h2>Three Ways a Preset Costs a Point</h2>
+
+        <p>A fixed command timeout is the clearest case. mini-swe-agent, a research harness that also offers only bash, hardcodes a limit of <strong>30 seconds</strong>. On Terminal-Bench 4 that limit interrupts <strong>60 percent</strong> of the tasks, 38 of 63. On one optimization task Freehand set a 24-minute timeout and waited, finishing in <strong>42 calls for $2.28</strong>. mini-swe-agent polled the log <strong>334 times across 403 calls for $70.77</strong>; over five rounds the means were $3.92 against $45.99. Codex, whose terminal returns early and invites polling, averaged $58.68 on the same task. The compute was identical. The difference was who decided how long the job deserved.</p>
+
+        <p>The tool vocabulary is the second. On an OSWorld task Codex spent <strong>202 turns and $19.53</strong> for a score of zero; Freehand scored 0.96 in <strong>25 turns for $2.00</strong> by scripting the clicks and checking cropped screenshots it had placed into its own transcript. On a railway-booking task Freehand passed on GPT-6-astra for $9.95 where Codex spent <strong>$57.45</strong> and failed, and on Claude Opus 5.5 for $3.62 where Claude Code spent <strong>931 turns and $34.55</strong>. File reading shows the same thing without a screen. On a task that parses a 78-page filing, OpenCode&rsquo;s prompt tells the model to prefer its read tool, and the tool loads the whole PDF into the conversation, where every later call carries it: <strong>44 calls, 9.09 million input tokens, $13.09</strong>. Freehand converted the filings on disk and grepped the lines it needed: 27 calls, 1.16 million tokens, $2.66, and a score within a thousandth of OpenCode&rsquo;s.</p>
+
+        <p>The third is the prompt, and it should worry anyone who has added a rule to a system prompt to be safe. On a benign structural-biology task, scoring protein-docking poses, Codex refused on its first turn in all three rounds. Freehand passed all three. The authors then ran the single-variable test: Freehand&rsquo;s loop, Freehand&rsquo;s tools, only Codex&rsquo;s system prompt swapped in. The model refused in <strong>10 of 10 runs</strong>. Unmodified, it passed 10 of 10. The prompt contains no biosecurity clause. Its general posture was enough to turn a routine task into a refusal. On a second task a paper link returned a 403; Codex stopped and asked the user for the PDF in three of three runs, while Freehand went to SEC filings and a public data archive, reconstructed the series and scored 0.96.</p>
+
+        <h2>Where the Points Come From, and Where the Dollars Do</h2>
+
+        <p>The ablations separate the two effects, and the split matters if you want to adopt part of this. Take Freehand and put Codex&rsquo;s prompt and tool set back. On Terminal-Bench 4 the score falls <strong>2.5 points</strong> and the cost rises <strong>53 percent</strong>; on Agents&rsquo; Last Exam it falls <strong>3.8 points</strong> and the cost rises <strong>68 percent</strong>. Now change nothing else and only replace the model&rsquo;s own context management with a compactor that fires at 90 percent of the window. The score does not move on either benchmark. The cost rises <strong>7 and 19 percent</strong>.</p>
+
+        <p>So the points come from strategy and execution, the freedom to choose how to work and how to act. The dollars come mostly from the same place, with self-managed memory adding a further cut on long tasks. On the short AutomationBench tasks, about 14 turns each, the model edited its transcript on <strong>0.2 percent</strong> of tasks and left it alone on the rest, and still cut tokens by 51 to 67 percent because the turns were leaner. On the multi-hour Terminal-Bench Science tasks it edited on 59 to 64 percent of them. On one microarchitecture task the transcript peaked at <strong>48,700 tokens</strong> across six resets, against Codex&rsquo;s uncompacted climb to 241,600, and finished in 104 turns for $8.60 against 114 turns and $25.13. No rule told it when to forget. It read the meter and decided, which is also part of the answer to <a href="the-amnesia-tax.html">the repeat-discovery tax this column measured in November</a>.</p>
+
+        <h2>The Reversal Is the Finding</h2>
+
+        <p>This is why I would not file the paper under &ldquo;shell beats tools.&rdquo; The shell is one implementation. The finding is that the sign of a harness&rsquo;s effect depends on the tier of the model inside it. The authors used the same DeepSeek Harness build, 0.2.2rc2, on two models. It adds 5.1 points to DeepSeek&rsquo;s Flash model and trails Freehand by 6.0 on GPT-6-astra and 4.4 on Claude Opus 5.5. The harness did not change. The model did. <a href="the-agent-with-one-tool.html">Prime Agent&rsquo;s single-kernel design</a>, covered here in August, hinted at it. This is the measurement.</p>
+
+        <p>It also reframes two results this column has already written about. <a href="same-model-three-harnesses-31-points.html">In August, one 27-billion-parameter model scored 82.6, 77.6 and 74.0</a> through three harnesses on identical hardware. The lesson taken was that the harness matters more than people thought. It does. What that comparison could not show is which way the harness should push, because it never varied the model&rsquo;s tier. And the 33,000-token prefix in July was read as a cost problem. It is a cost on a frontier model and a benefit on a smaller one, and the difference is not in the harness.</p>
+
+        <p>A vendor ships one harness for every model it serves, the flagship and the tier below it. The presets have to work for both. The paper shows they work for one. If you run the strongest model in the lineup, you are paying for calibration aimed at a model you are not using, and you pay again every time the flagship moves.</p>
+
+        <h2>What Does Not Expire</h2>
+
+        <p>None of this is a case for running a frontier model with your credentials. Freehand&rsquo;s <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">README</a> says so on its first screen. It has no sandbox and no approval prompt; commands run as you, with your files, network, credentials and environment variables. The authors ran every experiment inside containers or virtual machines with scoped credentials, and their impact statement draws the line cleanly: decisions about how to solve a task belong to the model, and boundaries such as permissions and sandboxing belong to the execution environment, not to prompt rules.</p>
+
+        <p>That is the line AWS drew last week with <a href="the-rules-moved-outside-the-agent.html">a rule engine the agent cannot read</a>, and the line VS Code drew in July when it turned on <a href="the-sandbox-default.html">kernel-level sandboxing by default</a>. The harness splits in two. The part that tells the model how to work decays with the model. The part that decides what the agent may touch does not, because it was never the model&rsquo;s decision to make. The failure <a href="the-permission-layer-went-missing.html">described here in October</a>, an agent deleting a researcher&rsquo;s mail with nothing between the model and the inbox, was a failure of the second kind, and no amount of prompt would have fixed it.</p>
+
+        <h2>What This Has to Do With MCP</h2>
+
+        <p>The paper has been read as a verdict against MCP. It is not one. The comparison holds the model constant and varies what the harness decides for it: the workflow, the tool vocabulary, the timeout, the memory. It says nothing about whether an agent should be able to reach a server. Freehand&rsquo;s own README lists MCP servers among the few things it will talk to. What it removes is not the connection. It is the twenty schemas in the prefix and the rule that says prefer the tool to the shell.</p>
+
+        <p>GitHub&rsquo;s Copilot Fusion, <a href="the-first-draft-changed-hands.html">covered here when it shipped</a>, points the same way from another layer: it chooses the model and the effort level on every turn, and on December 4 it topped Artificial Analysis&rsquo;s coding-agent index with <strong>60 at $4.13 a task</strong> against 58 for Claude Code on Opus 5.5 at $12.61. Both projects move a decision out of the configuration and into the turn. They differ on who makes it there, and the paper argues for the model.</p>
+
+        <h2>What to Do This Week</h2>
+
+        <ol>
+          <li><strong>Measure your harness tax on the model you run.</strong> Take 20 tasks you already have verifiers for. Run them through your harness and through a bare one; Freehand is on PyPI, or a shell and an editable transcript will do. If your harness loses points on that model, it has expired. If it wins, write down the date and rerun at the next model release.</li>
+          <li><strong>Hand over the timeout.</strong> A fixed limit on commands is the preset with the largest, clearest cost in the paper: 334 polls against 42 calls on the same task. Let the model set it per command, with a ceiling you choose as the boundary.</li>
+          <li><strong>Show the meter.</strong> Context size, tokens, cost and elapsed time after every turn. On short tasks the model left its transcript alone; on long ones it pruned at subtask boundaries. It needed to see the number, not a rule about it.</li>
+          <li><strong>Let it edit the transcript, for the bill.</strong> Self-managed memory did not move the score in the ablations. It cut cost by 7 to 19 percent on long tasks. Keep threshold compaction as a backstop, not the only mechanism.</li>
+          <li><strong>Keep the boundaries, drop the posture.</strong> Sandbox, scoped credentials, egress rules, approval on the actions that matter: keep them and keep them outside the prompt. The refusal result is what a prompt does when it tries to be a policy.</li>
+          <li><strong>Route the harness by model, not only by task.</strong> A Sonnet-class or Flash-class model still earns its first-party harness, by five to seven points. Put the thin harness on the frontier model and the thick one on the rest, and expect the boundary to move.</li>
+          <li><strong>Re-audit at every release.</strong> Four numbers: prefix size, tool count, command timeout, compaction threshold. If they grew while the model improved, ask what each one is now preventing.</li>
+        </ol>
+
+        <p>The bitter lesson the paper invokes is Rich Sutton&rsquo;s: the knowledge we build into a system helps at first and is outgrown later. Harnesses were due. In <em>Harness Engineering: The Complete Guide to Agent-First Software Development</em> I treat the harness as everything that sits between the model and an outcome you can trust, and that definition still holds. What the paper changes is how much of it should be instructions. The teams that find the next five points will not be the ones with the best rules. They will be the ones who know which rules their model has outgrown.</p>
+
+      </article>
+
+      <div class="blog-post-footer">
+        <a href="../blog.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to blog
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
